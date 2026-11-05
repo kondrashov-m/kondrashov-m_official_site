@@ -9,7 +9,7 @@
       "file": "android-httpinjector.ehi",
       "link": "",
       "desc": "Конфиг на базе SSL/TLS с проксированием через SSH. Помогает обходить ограничения трафика оператора — работает, даже если интернет по тарифу закончился.",
-      "status": "ok",
+      "status": "maintenance",
       "steps": [
         {
           "icon": "download",
@@ -47,7 +47,7 @@
       "file": "MIvpn2.ehi",
       "link": "",
       "desc": "Конфиг на базе SSL/TLS с проксированием через SSH. Помогает обходить ограничения трафика оператора — работает, даже если интернет по тарифу закончился.",
-      "status": "ok",
+      "status": "maintenance",
       "steps": [
         {
           "icon": "download",
@@ -85,7 +85,7 @@
       "file": "",
       "link": "vless://0a46026f-e16b-4d20-955a-193a16a8a4f3@155.212.135.98:443?security=reality&encryption=none&pbk=tploRyzgAjpcu9_iYEmnuvkJEUibM6W4T-R9qLqZ6F4&headerType=none&fp=firefox&spx=%2F&type=tcp&flow=xtls-rprx-vision&sni=github.com&sid=7f15c6e0d67b6d67#MIvpn1",
       "desc": "Каскадный VPN на базе VLESS и Reality. Работает на серверах России и Германии, и автоматически переключается в зависимости от сайтов, которые вы посещаете.",
-      "status": "ok",
+      "status": "maintenance",
       "steps": [
         {
           "icon": "link",
@@ -123,7 +123,7 @@
       "file": "",
       "link": "vpn://AAAME3jalVbbUvJIEL73KajUf7dyyEnBKi8Q_OWggIT1GIsakkFGQhKTgKBl1b7KvsJW7Xu4b7TTPRGJDheIRXXP93Wnp-frIW97Of6nOIGfEObTKFaOcve4Bn9vawtZ5OWRw9lFBGo8nPpJj7gu8x-r_Dthgc-5ilrKq6WSsv8zps5iMvJoLQimjMJjFR4h4TVUzCOFNIA0KaQDpEshAyBDClHi0qgXBQl1YAdtugJubdB6IavTxt2ABKM_ZmfVydmybmq3k8asdh3daS-EqVXVeVzWq8eytE3cghTRtiL6VsTYipjbkJYDyIEUmpElgGZJjrL0HGVom9KQeGxBB2xGg3mCefKqKeNekGWD-G48IVNaTRI6CxM8ddXMa9Lkfc4OZoOIME_ocotA-vSJn1Z1nNAIyhA5uezK8qx0SldZcomTte3kjb3p-UMZzRISrUgxPGFdmt4SIpW2y8JTVqXi9kicDPnIjhnMo_JmbxlAWzmy0wm0lX3728ghCiSONFTBFY6GjiYcHR1dOAY6hnB-Dguiu0wLJmo5GHcgHC5HdM1S6rPPfaD_XXKCyzWHqExkIhpUhpSsrDab8E1IaRwqKcU3pZMWhdr5gjer4mpBwEqbWxGe6K4ugqy0vaJ8S_RXFa0nnhe8UHfIQijz3lZKBfwURejRERgP3HI8xg-_6WJw5UZ97Z-_dsu6GT53tebsZF50KmfNQ63i1ifaRffcf-5S93E1uRDtF9H8KemOCuWCWtA2oTBii-E0Pd7WsuqobNEYef1GdD5vs8sbepN0yXNF1yvJyaBfduu9q_KiXjMy-cP5aJ1j9xpR7Bh73-RSj8bEoQ-27XOpRzSOc8e5z8KLusbX6x2Lr_3q9ZsX1f7tkLv7uV_Waa3bqac-J_X4vkhCuXA5d6d92X7L4TEHYHCB4uPRJktum2BbKqxWwNK4peOaDpYJlgEoVNpAHhhAwxVkgQEkA4yfo8aRnQbN9uV3BJaON4TtZwWOiJB3CqXihuq4tGExMzAQkI6L7X-fU2gLTKnty2YUQ_PiSZn55ACfTn6emavrc5X_3_cojUAJvfnIY47ojEE6N861enU1uL377d1dhquFZRiTxpnbTw46t9G4b03n7fbv1pNzjDqgvJqIuiI6LFvd5xXpaX92wpNivdowp955S9We-uPrYsU_eLGM_lOreK1eTiG6Ksa02YOy1iO6n8P5tP1T3w0D5mPX1MLhYUGt6AXNKB8ZumGCPHp8myyGo1n3DIRg5lEoKP9JECcdkt45mSwIz5K5mF39UFyi4TolHzkaDjGpuNQxLXKCCK4prALceLoez50aALliGi1olBnxnY5AeZf9zEGF-KoGJUoJfCACJ_CGC9iveOHUC9JXxXg-8mkyJOK6ED_7eF9If5iTiPgxPH6IjwD63A2VDPE9G_f1Cg1sMvPpKyN5_sasfYW9o_UgAhWXjsncS2pb49a82IlY-PlG_fH3x7___fXxD3zn1DXJj8VLSAE_G8uaWAZZrpc_9YQN25STsve-9z8hwjrx",
       "desc": "Запасной сервер, если основной перегружен. Работает на базе VPS Германии по протоколу AmneziaWG 3.1",
-      "status": "ok",
+      "status": "maintenance",
       "steps": [
         {
           "icon": "link",
@@ -161,7 +161,7 @@
       "file": "",
       "link": "https://t.me/proxy?server=grid.lovely.lat&port=443&secret=eeec835a34516912f161a0073339be3c64677269642e6c6f76656c792e6c6174",
       "desc": "Бесплатный прокси для работы в Telegram. Отлично подойдет, если через ваш VPN не запускается Telegram",
-      "status": "ok",
+      "status": "maintenance",
       "steps": [],
       "details": "",
       "note": ""
