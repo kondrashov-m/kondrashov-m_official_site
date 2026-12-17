@@ -11,7 +11,7 @@ gulp.task('html', function() {
 });
 
 gulp.task('copy-assets', function() {
-  return gulp.src(['css/**', 'js/**', 'images/**', '*.ico', '*.xml', '*.txt'], { base: '.' })
+  return gulp.src(['css/**', 'js/**', 'images/**', 'styles.css', '*.ico', '*.xml', '*.txt'], { base: '.' })
     .pipe(gulp.dest('dist'));
 });
 

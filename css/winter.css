@@ -1,0 +1,179 @@
+/* Winter 0.6.0 */
+:root {
+  --ice: #9de6ff;
+  --night: #041222;
+  --frost: #9edcff38;
+  --accent-color: #76dafa;
+  --bs-primary-rgb: 118,218,250;
+}
+body.winter {
+  color: #f1f8ff;
+  background: radial-gradient(ellipse at 87% 12%,#0a42657d,transparent 55%),
+              linear-gradient(145deg,#020b17,#071e35 56%,#041120) fixed;
+  background-attachment: fixed;
+}
+.winter-snow {
+  position:fixed; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:1080;
+}
+.winter ::selection {background:#84dfff;color:#031426}
+.winter:where(:not(#page-berloga)) #header-nav {
+  border-bottom:1px solid #b3e9ff24;
+  background:#03101ff2;
+  font: 500 16px/1.5 Arial,sans-serif;
+  padding-block: 18px!important;
+}
+.winter:where(:not(#page-berloga)) #header-nav .padding-side {padding-inline:5%}
+.winter:where(:not(#page-berloga)) #header-nav .nav-link {font-style:normal;white-space:nowrap}
+.winter:where(:not(#page-berloga)) #header-nav .nav-link.active,.winter:where(:not(#page-berloga)) #header-nav .nav-link:hover {color:var(--ice)}
+.winter:where(:not(#page-berloga)) #header-nav .dropdown-menu,.winter:where(:not(#page-berloga)) #header-nav .offcanvas.show,
+.winter:where(:not(#page-berloga)) #header-nav .offcanvas.showing {background:#071d32;border-color:var(--frost)}
+.winter:where(:not(#page-berloga)) #header-nav .dropdown-item:hover {background:#154467}
+@media(min-width:992px){
+  .winter:where(:not(#page-berloga)) #header-nav .navbar-nav {gap:clamp(16px,3.4vw,65px)}
+  .winter:where(:not(#page-berloga)) #header-nav .nav-link {padding-inline:0!important}
+}
+@media(max-width:991px){
+  .winter:where(:not(#page-berloga)) #header-nav .offcanvas {background:#071d32}
+  .winter:where(:not(#page-berloga)) #header-nav .nav-link {font-size:19px;padding-block:14px}
+}
+
+/* Frosted glass, snow-lit edges and a moonlit treeline */
+body.winter .kx-grad-text {
+  background-image:linear-gradient(108deg,#c8f5ff 0%,#69d8ff 43%,#83afff 90%)!important;
+  background-clip:text; -webkit-background-clip:text; color:transparent
+}
+body.winter:is(#page-index,#page-resume,#page-contacts,#page-binder,#page-automatics) :is(.kx-eyebrow,.kx-accent,.text-primary,.kx-stat-icon,.kx-skill-icon) {color:var(--ice)!important}
+body.winter:is(#page-index,#page-resume,#page-contacts,#page-binder,#page-automatics) .kx-eyebrow:before {background:linear-gradient(90deg,transparent,#b2edff)}
+body.winter:is(#page-index,#page-resume,#page-contacts,#page-binder,#page-automatics) :is(.kx-card,.contact-card,.subject-card,.pdf-viewer-container,.bx-col,.bx-card,.kx-chip) {
+  background:linear-gradient(145deg,#173b59c9,#091e37d9);
+  border:1px solid var(--frost);
+  box-shadow:inset 0 1px 0 #c2edff24,0 16px 36px #00091f30;
+}
+body.winter:is(#page-index,#page-resume,#page-contacts,#page-binder,#page-automatics) :is(.kx-project-card,.contact-card,.subject-card,.kx-skill-card):hover {
+  border-color:#94e9ff99;box-shadow:0 8px 35px #2796d42b;
+}
+body.winter:is(#page-index,#page-resume,#page-contacts,#page-binder,#page-automatics) .button:not(.kx-btn-ghost) {
+  color:#03203c; background:linear-gradient(105deg,#ccf6ff,#66d8ff);
+  box-shadow:0 8px 27px #2ab7fc30;
+}
+body.winter:is(#page-index,#page-resume,#page-contacts,#page-binder,#page-automatics) .button.kx-btn-ghost {border-color:#95dafb63;background:#14354e85}
+body.winter:is(#page-index,#page-resume,#page-contacts,#page-binder,#page-automatics) .button.kx-btn-ghost:hover {background:#1d4d69}
+body.winter:is(#page-index,#page-resume,#page-contacts,#page-binder,#page-automatics) .kx-cta {
+  background:linear-gradient(#05192ce0,#06182f99),url(../images/winter-forest.webp) center 70%/cover;
+  border:1px solid var(--frost)
+}
+body.winter:is(#page-index,#page-resume,#page-contacts,#page-binder,#page-automatics) .kx-marquee-wrap {background:#031322b0;border-color:var(--frost)}
+#page-index.winter #hero {
+  padding:clamp(32px,5vw,95px) 0;
+  background:linear-gradient(90deg,#031123bd,transparent 87%),
+    linear-gradient(#0414234f,#05213b44 75%,#03132380),url(../images/winter-forest.webp) center bottom/cover;
+}
+#page-index.winter .kx-hero-title {font-family:Arial,sans-serif;letter-spacing:-.04em;line-height:1.02;font-weight:600;font-size:clamp(3rem,5.8vw,5.35rem)}
+#page-index.winter .kx-hero-title span {display:block}
+#page-index.winter .kx-hero-lead {color:#d1e3f5;line-height:1.6;font-size:clamp(16px,1.3vw,19px)}
+#page-index.winter .kx-hero-media img {
+  display:block;aspect-ratio:1;object-fit:cover;filter:none;
+  mask-image:radial-gradient(ellipse 51% 51%,#000 58%,#000c 74%,transparent 100%);
+}
+#page-index.winter .kx-hero-media {margin:0}
+#page-index.winter .kx-hero .button {padding:.92rem 1.4rem; font-size:14px}
+#page-index.winter .kx-hero .row {--bs-gutter-y:1rem}
+.winter-news {
+  display:inline-flex;align-items:center;gap:10px;
+  margin:0 0 24px;padding:10px 16px;border-radius:32px;
+  background:#113352ba;color:#ceefff;border:1px solid #8edfff61;
+  font:500 14px/1.3 Arial,sans-serif;cursor:pointer;transition:background .3s;
+}
+.winter-news svg {color:#9ceaff;transition:transform .55s;filter:drop-shadow(0 0 6px #64e3ff)}
+.winter-news:hover {background:#174d73}
+.winter-news:hover svg {transform:rotate(90deg)}
+.winter-news:focus-visible, .stone:focus-visible {outline:3px solid var(--ice);outline-offset:5px}
+dialog.winter-notes {
+  box-sizing:border-box; color:#eaf6ff;
+  background:linear-gradient(180deg,#03162e3b,#03162ef7 165px),url(../images/winter-forest.webp) top center/auto 210px no-repeat,#03162e;
+  width:min(92vw,520px);border-radius:26px;border:1px solid #98d7ff77;
+  padding:24px clamp(22px,4vw,40px) 34px;box-shadow:0 10px 100px #00569c56;
+  font:16px/1.6 Arial,sans-serif;text-align:left
+}
+.winter-notes::backdrop {background:#010713bb;backdrop-filter:blur(7px)}
+.winter-notes[open] {animation:notes-in .33s ease-out}
+@keyframes notes-in {from{opacity:0;transform:translateY(22px)}}
+.winter-notes h2 {font:bold clamp(24px,4vw,32px)/1.15 Arial,sans-serif;letter-spacing:-.035em;margin:6px 0 18px}
+.winter-notes small {display:block;padding-right:42px;min-height:28px;letter-spacing:.15em;color:var(--ice)}
+.winter-notes p {color:#d4e5f3;margin:0 0 16px}
+@media (min-width:421px) { #winter-notes .button {display:flex; width:fit-content; margin-inline:auto} }
+.winter-notes .button.kx-btn-ghost {
+  --x:50%; --y:50%; max-width:100%; padding:.92rem 1.4rem; margin-top:4px;
+  font-size:14px; line-height:1.5; text-decoration:none; color:white;
+  background:#14354e85; border:1px solid #95dafb63;
+}
+.winter-notes .button.kx-btn-ghost:hover {background:#1d4d69;transform:translateY(-3px)}
+@media(max-width:420px){
+  .winter-notes .button.kx-btn-ghost {width:100%; padding:13px 10px; font-size:12px}
+}
+.winter-notes form {position:absolute;top:16px;right:16px}
+.winter-notes button {color:white;background:#031321ba;border:1px solid var(--frost);border-radius:50%;width:40px;height:40px;font:25px Arial}
+body:has(dialog[open]) {overflow:hidden}
+:where(body:not(#page-berloga)) #footer-placeholder {
+  display:flow-root;
+  background-color:rgba(3, 14, 30, .52);
+}
+#footer-placeholder > .padding-medium {padding-bottom:52px}
+:where(body:not(#page-berloga)) #footer-placeholder .nav-link {color:var(--ice)}
+:where(body:not(#page-berloga)) #footer-placeholder .nav-link:hover, :where(body:not(#page-berloga)) #footer-placeholder .nav-link:focus-visible {color:#fff}
+@media(max-width:991px){
+  #page-index.winter .kx-hero-media {max-width:480px;margin:auto}
+  #page-index.winter .kx-hero-title span {display:inline}
+  #page-index.winter .kx-hero-lead {margin-inline:auto}
+  #page-index.winter #hero {text-align:center}
+  #hero .d-flex.flex-wrap {justify-content:center}
+}
+@media(max-width:576px){
+  #page-index.winter #hero {padding-inline:4px}
+  #page-index.winter .kx-hero-title {font-size:clamp(31px,9.7vw,52px)}
+  #page-index.winter .kx-hero-title span {display:block}
+  #page-index.winter .kx-hero .button {padding:13px 11px;font-size:11px}
+  #page-index.winter #hero .gap-3 {gap:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .winter .spirit,.winter .candle:before,.winter-notes[open] {animation:none}
+}
+@media print {.winter-snow {display:none}}
+
+/* Articles share the same winter palette. */
+body.winter {
+  --paper:#0b2138; --input-card:#051426; --param-card:#0b2034;
+  --code-bg:#081929; --secondary:#92ddff;
+}
+body.winter:where(:not(#page-berloga)) #header-nav .nav-link {font-style:normal}
+body.winter:where(:not(#page-berloga)) #header-nav .nav-item:last-child .nav-link {padding-right:0}
+#page-index.winter .scroll-to-top {background:linear-gradient(130deg,#2276b1,#026584)}
+#page-index.winter .kx-hero-lead {text-wrap:pretty}
+#page-index.winter #counter .kx-stat-card {background:linear-gradient(140deg,#133654,#071b31)}
+#page-index.winter .kx-hero .button svg {color:inherit}
+@media(max-width:390px) {
+  #page-index.winter .kx-hero .button svg {display:none}
+  #page-index.winter .kx-hero-lead {margin-bottom:1.25rem}
+}
+
+/* Winter loading screen */
+body.winter .preloader, #page-index.winter .preloader {
+  background: radial-gradient(circle at center, #0b2a44 0, #041324 180px, #020b16 80%);
+}
+body.winter .preloader .loader, #page-index.winter .preloader .loader {
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c8f4ff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath id='arm' d='M32 3V61M26 8L32 14L38 8M23 14L32 23L41 14M26 56L32 50L38 56M23 50L32 41L41 50'/%3E%3Cuse href='%23arm' transform='rotate(60 32 32)'/%3E%3Cuse href='%23arm' transform='rotate(120 32 32)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  filter: drop-shadow(0 0 4px #61d5ff) drop-shadow(0 0 14px #32baff85);
+  animation: winter-flake-spin 5s linear infinite;
+}
+.winter .preloader .loader::before, .winter .preloader .loader::after {
+  content: none;
+}
+@keyframes winter-flake-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  body.winter .preloader .loader, #page-index.winter .preloader .loader { animation: none; }
+}
