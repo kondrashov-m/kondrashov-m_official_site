@@ -693,9 +693,10 @@
 <body class="winter" id="page-index">
 
 <!-- Прелоадер -->
-<div class="preloader">
+<div class="preloader" data-intro>
     <div class="loader"></div>
 </div>
+<script src="js/preloader.js"></script>
 
 <!-- SVG спрайт -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -825,9 +826,10 @@
 </div>
 <dialog class="winter-notes" id="winter-notes" aria-labelledby="notes-title">
   <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
-  <small>❄ &nbsp; ВЕРСИЯ 0.6.0</small>
+  <small>❄ &nbsp; ВЕРСИЯ 0.6.1</small>
   <h2 id="notes-title">Зимнее обновление</h2>
-  <p>На сайте пошёл снег, на главной зажглось северное сияние, а я наконец-то надел пуховик.</p>
+  <p>На сайте пошёл снег, на главной зажглось северное сияние, а я наконец-то надел куртку.</p>
+  <p>Исправил некоторые баги прошлой версии, чтобы сайт работал стабильнее.</p>
   <p>В 2026 году я закрыл «Берлогу». Теперь она покоится рядом с #AUTODRIFT и «Коннектом». Нажми на любое надгробие, чтобы прочитать историю проекта.</p>
   <a href="graveyard.html" class="btn button kx-btn-ghost rounded-pill"><span>Заглянуть на кладбище</span></a>
 </dialog>
@@ -842,7 +844,7 @@
   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.5 6.5l19 11M3 10l4-1-1-4m15 9-4 1 1 4M2.5 17.5l19-11M3 14l4 1-1 4m15-9-4-1 1-4"/>
   </svg>
-  Зимнее обновление · 0.6.0 <span aria-hidden="true">↗</span>
+  Зимнее обновление · 0.6.1 <span aria-hidden="true">↗</span>
 </button>
 <h1 class="kx-hero-title">Привет, я <span class="kx-grad-text">Миша Кондрашов.</span></h1>
                 <p class="kx-hero-lead">Делаю сайты, сервисы и личные проекты — от идеи до продакшена. Здесь собраны мои проекты, опыт и всё, чем я занимаюсь.</p>
@@ -1275,29 +1277,13 @@
 
     <div class="text-center mt-5">
         <p class="mb-0">© 2026. Автор: Михаил Кондрашов |
-            <span class="version-info" title="codename: Winter">Версия 0.6.0</span>
+            <span class="version-info" title="codename: Winter">Версия 0.6.1</span>
         </p>
     </div>
 </div>
 </div>
-    <!-- Прелоадер - встроенный скрипт (самый надежный способ) -->
-    <script>
-      (function() {
-        function hidePreloader() {
-          var el = document.querySelector('.preloader');
-          if (el) {
-            el.style.opacity = '0';
-            setTimeout(function() {
-              el.style.display = 'none';
-            }, 500);
-          }
-        }
-        setTimeout(hidePreloader, 1500);
-        setTimeout(hidePreloader, 2000);
-      })();
-    </script>
 
-    <!-- script ================================================== -->
+<!-- script ================================================== -->
     <script src="js/jquery-1.11.0.min.js"></script>
 
     <!-- AOS script -->

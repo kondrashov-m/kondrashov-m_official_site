@@ -533,6 +533,7 @@
     <div class="preloader">
         <div class="loader"></div>
     </div>
+<script src="js/preloader.js"></script>
 <script>
     // Функция для установки активной ссылки в навигации
     function setActiveNavLink() {
@@ -828,13 +829,6 @@
         this.reset();
     });
 
-    // Скрыть прелоадер после загрузки
-    window.addEventListener('load', function() {
-        document.querySelector('.preloader').style.opacity = '0';
-        setTimeout(() => {
-            document.querySelector('.preloader').style.display = 'none';
-        }, 500);
-    });
     </script>
 </body>
 </html>

@@ -504,90 +504,112 @@
         }
     }
 
-    /* Оверлей выбора лекции / просмотра видео */
+    /* Архив лекций — выбор записи и просмотр */
+    html:has(#lectureModal.active) {
+        background-color: #030e1d;
+        overflow: hidden;
+        scrollbar-gutter: stable;
+    }
     .modal-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.75);
-        backdrop-filter: blur(4px);
-        display: none;
-        align-items: center;
-        justify-content: center;
         z-index: 2000;
-        padding: 1.5rem;
+        display: none;
+        place-items: center;
+        background: #010713bb;
+        backdrop-filter: blur(7px);
     }
-
-    .modal-overlay.active {
-        display: flex;
-    }
-
+    .modal-overlay.active { display: grid; }
     .modal-panel {
-        background: #0d0f12;
-        border: 1px solid rgba(0, 163, 255, 0.3);
-        border-radius: 28px;
-        padding: 2rem;
-        max-width: 820px;
-        width: 100%;
-        max-height: calc(100vh - 3rem);
-        overflow-y: auto;
+        --pad: clamp(16px, 4vw, 32px);
         position: relative;
-        box-shadow: 0 20px 60px rgba(0, 163, 255, 0.15);
+        width: min(92vw, 790px);
+        min-width: 0;
+        padding: var(--pad);
+        background: linear-gradient(#03162e42, #03162e 190px),
+                    url(images/winter-forest.webp) center top / 100% auto no-repeat, #03162e;
+        border: 1px solid #98d7ff77;
+        border-radius: 26px;
+        color: #eaf6ff;
+        box-shadow: 0 16px 94px #00569c42;
+        font: 16px/1.45 Arial, sans-serif;
+        color-scheme: dark;
     }
-
+    @media (prefers-reduced-motion: no-preference) {
+        .modal-overlay.active .modal-panel { animation: notes-in .3s ease-out; }
+    }
+    #lectureModalBody {
+        max-height: calc(94vh - 2 * var(--pad));
+        max-height: calc(94dvh - 2 * var(--pad));
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #537e9c transparent;
+    }
+    @media (min-height: 460px) {
+        #lectureModalBody:has(.lecture-list) { display: flex; flex-direction: column; }
+        .lecture-list {
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+        }
+    }
     .modal-close {
         position: absolute;
-        top: 1rem;
-        right: 1rem;
-        width: 32px;
-        height: 32px;
+        top: 14px;
+        right: 14px;
+        z-index: 1;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--frost);
+        background: #031321e6;
         color: white;
-        font-size: 1.2rem;
-        line-height: 1;
-        cursor: pointer;
+        font: 25px/1 Arial, sans-serif;
+        transition: background .2s;
     }
-
-    /* Список лекций внутри оверлея */
+    .modal-close:hover { background: #1d4d69; }
+    #lectureModal :is(button,a):focus-visible { outline: 2px solid var(--ice); outline-offset: -2px; }
+    #lectureModalBody > h5 {
+        padding-right: 48px;
+        margin: 0 0 8px;
+        font: bold clamp(22px, 3.7vw, 32px)/1.16 Arial, sans-serif;
+        letter-spacing: -.035em;
+        overflow-wrap: anywhere;
+    }
+    #lectureModalBody > p { color: #bed8ed; }
     .lecture-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        margin-top: 1.25rem;
+        display: grid;
+        gap: 10px;
+        margin-top: 20px;
+        padding-right: 10px;
     }
-
     .lecture-list-item {
         display: flex;
         align-items: center;
-        gap: 1rem;
-        width: 100%;
+        gap: clamp(10px, 2vw, 18px);
+        padding: 10px;
         text-align: left;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 14px;
-        padding: 0.75rem;
-        cursor: pointer;
-        transition: all 0.25s ease;
-        color: inherit;
+        background: linear-gradient(115deg, #173b59de, #0a223de6);
+        border: 1px solid var(--frost);
+        border-radius: 16px;
+        color: #effaff;
         font: inherit;
+        transition: border-color .25s, box-shadow .25s;
     }
-
-    .lecture-list-item:hover {
-        border-color: rgba(0, 163, 255, 0.4);
-        background: rgba(0, 163, 255, 0.08);
+    .lecture-list-item:is(:hover,:focus-visible) {
+        border-color: #94e9ff99;
+        box-shadow: inset 0 0 32px #2796d42e;
     }
-
     .lecture-list-thumb {
         position: relative;
-        flex-shrink: 0;
-        width: 120px;
+        flex: none;
+        width: clamp(72px, 18vw, 116px);
         aspect-ratio: 16 / 9;
         border-radius: 10px;
         overflow: hidden;
-        background-color: #05070a;
+        background: #05172a;
     }
-
     .lecture-list-thumb img {
         position: absolute;
         inset: 0;
@@ -595,7 +617,6 @@
         height: 100%;
         object-fit: cover;
     }
-
     .lecture-list-thumb svg {
         position: absolute;
         inset: 0;
@@ -603,78 +624,58 @@
         width: 30px;
         height: 30px;
         color: white;
-        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+        filter: drop-shadow(0 2px 6px #0009);
     }
-
-    .lecture-list-info {
-        display: flex;
-        flex-direction: column;
-        gap: 0.3rem;
-        min-width: 0;
-    }
-
-    .lecture-list-date {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: #00a3ff;
-    }
-
     .lecture-list-title {
-        font-size: 0.95rem;
+        font-size: clamp(14px, 2vw, 17px);
         font-weight: 600;
-        line-height: 1.35;
+        overflow-wrap: anywhere;
     }
-
-    /* Просмотр видео внутри оверлея */
+    .lecture-list-arrow {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        color: var(--ice);
+        margin-left: auto;
+        margin-right: 6px;
+        transition: transform .25s;
+    }
+    .lecture-list-item:hover .lecture-list-arrow { transform: translateX(4px); }
     .modal-back-btn {
         display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
+        gap: 6px;
+        color: var(--ice);
         background: none;
         border: none;
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 0.85rem;
-        font-weight: 600;
-        cursor: pointer;
-        padding: 0;
-        margin-bottom: 1rem;
-        transition: color 0.2s ease;
+        padding: 6px 0;
+        max-width: calc(100% - 48px);
+        font: 600 14px/1.4 Arial, sans-serif;
+        margin-bottom: 18px;
     }
-
-    .modal-back-btn:hover {
-        color: #00a3ff;
-    }
-
+    .modal-back-btn:hover { color: white; }
     .video-frame-wrap {
-        position: relative;
-        width: 100%;
-        padding-top: 56.25%;
+        aspect-ratio: 16 / 9;
         border-radius: 14px;
         overflow: hidden;
-        background: #000;
+        background: #010a14;
     }
-
-    .video-frame-wrap iframe {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
-    }
-
+    .video-frame-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
     .video-info-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
+        gap: 14px;
         flex-wrap: wrap;
-        margin-top: 1.25rem;
+        margin-top: 20px;
     }
-
-    .video-info-title {
-        margin: 0;
-        font-size: 1.1rem;
-        font-weight: 600;
+    #lectureModalBody .video-info-title { margin: 0; font: bold 18px/1.35 Arial, sans-serif; }
+    #lectureModalBody .button { font: 600 14px/1.4 Arial, sans-serif; padding: 13px 22px; }
+    @media (max-width: 520px) {
+        .modal-close { top: 10px; right: 10px; }
+        .lecture-list { padding-right: 0; }
+        .lecture-list-arrow { margin-right: 0; width: 16px; }
+        #lectureModalBody .button { width: 100%; }
     }
 
     .padding-side {
@@ -686,14 +687,6 @@
         .padding-side {
             padding-left: 3%;
             padding-right: 3%;
-        }
-
-        .lecture-list-item {
-            align-items: flex-start;
-        }
-
-        .lecture-list-thumb {
-            width: 96px;
         }
     }
 
@@ -784,6 +777,7 @@
     <div class="preloader">
         <div class="loader"></div>
     </div>
+<script src="js/preloader.js"></script>
 <script>
     // Функция для установки активной ссылки в навигации
     function setActiveNavLink() {
@@ -862,7 +856,7 @@
 
     <!-- Оверлей: список лекций предмета / просмотр видео -->
     <div class="modal-overlay" id="lectureModal">
-        <div class="modal-panel">
+        <div class="modal-panel" role="dialog" aria-label="Архив лекций">
             <button class="modal-close" id="lectureModalClose" aria-label="Закрыть">&times;</button>
             <div id="lectureModalBody"></div>
         </div>
@@ -974,26 +968,31 @@
             const thumb = videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '';
             return '<button type="button" class="lecture-list-item" data-idx="' + idx + '">' +
                         '<span class="lecture-list-thumb">' +
-                            (thumb ? '<img src="' + thumb + '" alt="' + l.title + '" loading="lazy">' : '') +
+                            (thumb ? '<img src="' + thumb + '" alt="" loading="lazy">' : '') +
                             '<svg><use xlink:href="#icon-play"></use></svg>' +
                         '</span>' +
-                        '<span class="lecture-list-info">' +
-                            '<span class="lecture-list-date">' + formatLectureDate(l.date) + '</span>' +
-                            '<span class="lecture-list-title">' + l.title + '</span>' +
-                        '</span>' +
+                        '<span class="lecture-list-title"></span>' +
+                        '<svg class="lecture-list-arrow" aria-hidden="true"><use xlink:href="#arrow-right"></use></svg>' +
                    '</button>';
         }).join('');
 
         body.innerHTML =
-            '<h5 class="display-6 mb-1">' + subject + '</h5>' +
-            '<p class="text-white-50 mb-0">Выбери дату лекции</p>' +
+            '<h5>' + subject + '</h5>' +
+            '<p class="mb-0">Выбери дату лекции</p>' +
             '<div class="lecture-list">' +
                 (items.length ? listHtml : '<div class="subjects-empty">Лекций по этому предмету пока нет — загляни позже.</div>') +
             '</div>';
 
         body.querySelectorAll('.lecture-list-item').forEach(function(btn) {
+            const lecture = items[Number(btn.dataset.idx)];
+            const date = formatLectureDate(lecture.date);
+            const defaultTitle = 'Лекция от ' + lecture.date.split('-').reverse().join('.');
+            const title = lecture.title || defaultTitle;
+            btn.querySelector('.lecture-list-title').textContent = title.startsWith(defaultTitle)
+                ? date + title.slice(defaultTitle.length)
+                : date + ' · ' + title;
             btn.addEventListener('click', function() {
-                showLectureVideo(items[Number(this.dataset.idx)], subject);
+                showLectureVideo(lecture, subject);
             });
         });
     }
@@ -1146,13 +1145,6 @@
         });
     });
 
-    // Скрыть прелоадер после загрузки
-    window.addEventListener('load', function() {
-        document.querySelector('.preloader').style.opacity = '0';
-        setTimeout(() => {
-            document.querySelector('.preloader').style.display = 'none';
-        }, 500);
-    });
     </script>
 </body>
 </html>

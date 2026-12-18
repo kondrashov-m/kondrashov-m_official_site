@@ -1,4 +1,4 @@
-/* Winter 0.6.0 */
+/* Winter 0.6.1 */
 :root {
   --ice: #9de6ff;
   --night: #041222;
@@ -119,6 +119,20 @@ body:has(dialog[open]) {overflow:hidden}
   display:flow-root;
   background-color:rgba(3, 14, 30, .52);
 }
+/* Blend the last section into the footer without changing its spacing. */
+:where(body.winter:not(#page-berloga, #page-graveyard)) #footer-placeholder {
+  --footer-edge: #061528;
+  position: relative;
+  background-image: linear-gradient(var(--footer-edge), transparent 140px);
+}
+:where(body.winter:not(#page-berloga, #page-graveyard)) #footer-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: clamp(48px, 8vh, 80px);
+  pointer-events: none;
+  background: linear-gradient(transparent, #06152820 23%, #06152890 58%, #061528ed 88%, var(--footer-edge));
+}
 #footer-placeholder > .padding-medium {padding-bottom:52px}
 :where(body:not(#page-berloga)) #footer-placeholder .nav-link {color:var(--ice)}
 :where(body:not(#page-berloga)) #footer-placeholder .nav-link:hover, :where(body:not(#page-berloga)) #footer-placeholder .nav-link:focus-visible {color:#fff}
@@ -155,6 +169,21 @@ body.winter:where(:not(#page-berloga)) #header-nav .nav-item:last-child .nav-lin
 @media(max-width:390px) {
   #page-index.winter .kx-hero .button svg {display:none}
   #page-index.winter .kx-hero-lead {margin-bottom:1.25rem}
+}
+
+/* The fixed overlay alone does not prevent wheel, touch or keyboard scrolling. */
+html.is-loading {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-gutter: stable;
+}
+html.is-loading body.winter > .preloader {
+  pointer-events: auto;
+  touch-action: pinch-zoom;
+}
+/* Keep the site usable if the loader script cannot run. */
+html:not(.is-loading) body.winter:not(#page-berloga) > .preloader {
+  display: none;
 }
 
 /* Winter loading screen */
