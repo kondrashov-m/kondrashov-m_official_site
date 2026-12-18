@@ -1,110 +1,112 @@
-# kondrashov-m | Исходный код официального сайта 
+[![Михаил Кондрашов — веб-разработка и автоматизация. Открыть kondrashov-m.ru](.github/assets/winter-cover.svg)](https://kondrashov-m.ru/)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-[![Gulp](https://img.shields.io/badge/Gulp-CF4647?logo=gulp&logoColor=white)](https://gulpjs.com/)
+<p align="center">
+  <a href="https://kondrashov-m.ru/"><b>Открыть сайт ↗</b></a>　·　
+  <a href="https://kondrashov-m.ru/#portfolio">Портфолио</a>　·　
+  <a href="https://kondrashov-m.ru/resume.html">Резюме</a>　·　
+  <a href="https://kondrashov-m.ru/contacts.html">Контакты</a>
+</p>
 
-Добро пожаловать на официальный сайт Михаила Кондрашова! 🚀 Этот репозиторий содержит открытый исходный код моего персонального портфолио, где вы найдете проекты, резюме и контактную информацию.
+# kondrashov-m.ru
 
-## ✨ Особенности
+Я Миша Кондрашов. Здесь живёт исходный код моего сайта. Для рабочих смен я написал **BINDER**, чтобы не терять заявки, а для учёбы — **Automatics**, чтобы записывать лекции по расписанию. У закрытых проектов тоже есть своё место. На кладбище можно нажать на надгробие и узнать, чем закончилась каждая история.
 
-- 🎨 Современный дизайн с темной темой
-- 📱 Адаптивная верстка (Bootstrap 5)
-- ⚡ Быстрая загрузка без JavaScript-зависимостей
-- 🔧 Модульная структура с Gulp-сборкой
-- 🎭 Анимации с AOS (Animate On Scroll)
-- 🖼️ Галерея проектов с Isotope фильтрацией
+**Зимнее обновление · 0.6.2**　 [Что изменилось](#зимнее-обновление) · [Локальный запуск](#локальный-запуск) · [Где что менять](#где-что-менять)
 
-## 🛠️ Технологии
+## Галерея
 
-- **Frontend:** HTML5, CSS3, JavaScript (ES6+)
-- **Frameworks:** Bootstrap 5, Swiper, AOS
-- **Build Tools:** Gulp, npm
-- **Icons:** Custom SVG sprites
-- **Fonts:** Google Fonts (Bebas Neue, Poppins)
+| [Главная ↗](https://kondrashov-m.ru/) | [Кладбище проектов ↗](https://kondrashov-m.ru/graveyard.html) |
+| :--- | :--- |
+| [<img src=".github/assets/home.jpg" width="440" alt="Главная страница с портретом на фоне северного сияния">](https://kondrashov-m.ru/) | [<img src=".github/assets/archive.jpg" width="440" alt="Заснеженные надгробия AutoDrift, «Коннекта» и «Берлоги»">](https://kondrashov-m.ru/graveyard.html) |
+| **[BINDER ↗](https://kondrashov-m.ru/binder.html)** | **[Automatics_v18 ↗](https://kondrashov-m.ru/automatics.html)** |
+| [<img src=".github/assets/binder.jpg" width="440" alt="Панель BINDER с таймерами заявок и напоминанием о конце смены">](https://kondrashov-m.ru/binder.html) | [<img src=".github/assets/lectures.jpg" width="440" alt="Выбор записи лекции по моделированию систем в Automatics">](https://kondrashov-m.ru/automatics.html) |
 
-## 🚀 Быстрый старт
+<details>
+<summary><strong>Кто лежит на кладбище проектов?</strong></summary>
 
-### 📦 Установка зависимостей
+| Годы | Проект | Что осталось |
+| --- | --- | --- |
+| 2018–2019 | [#AUTODRIFT](https://kondrashov-m.ru/graveyard.html#drift) | Моя первая игра на Unity. На [Game Jolt](https://gamejolt.com/games/AutoDrift/471560) её выложил OKUM. |
+| 2020–2022 | [Коннект](https://kondrashov-m.ru/graveyard.html#connect) | Соцсеть с радио, чатами и играми. Сохранилось [сообщество ВКонтакте](https://vk.ru/connect_kondrashov). |
+| 2025–2026 | [Берлога](https://kondrashov-m.ru/graveyard.html#berloga) | Бесплатный VPN. [Старая страница](https://kondrashov-m.ru/berloga.html) осталась как капсула времени. |
 
-```bash
-npm install
-```
+</details>
 
-### 🏗️ Сборка проекта
+## Зимнее обновление
 
-```bash
-npx gulp build
-```
+На главной зажглось северное сияние. Снег рисуется на Canvas поверх всей страницы, а в режиме уменьшенного движения снежинки остаются на месте. По кнопке **«Зимнее обновление»** открываются заметки о версии.
 
-Это создаст папку `dist/` с оптимизированными файлами для продакшена.
+В [0.6.2](https://github.com/kondrashov-m/kondrashov-m_official_site/commit/14d5f1501d21e7c494d8321afc5fa03471c948c2) я обновил заголовки и описания шести страниц, добавил разметку Schema.org и поправил карту сайта.
 
-### 👨‍💻 Разработка
+## Локальный запуск
+
+Сайт работает на **GitHub Pages**. Для просмотра достаточно Python 3 и статического HTTP-сервера из стандартной библиотеки.
 
 ```bash
-npx gulp watch
+git clone https://github.com/kondrashov-m/kondrashov-m_official_site.git
+cd kondrashov-m_official_site
+python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Автоматическая пересборка при изменении файлов в `src/`.
+Откройте [localhost:8080](http://localhost:8080/). В Windows вместо `python` можно использовать `py`, в macOS и Linux — `python3`.
 
-### 🌐 Запуск локального сервера
+> [!NOTE]
+> Запускайте сервер из корня репозитория. При открытии HTML через `file://` браузер может заблокировать загрузку меню, подвала и данных из JSON.
+
+<details>
+<summary><strong>Запуск через Node.js и сборка Gulp</strong></summary>
+
+Если удобнее Node.js, из корня проекта запустите альтернативный сервер.
 
 ```bash
-npx serve -p 3000
+npx http-server . -a 127.0.0.1 -p 8080 -c-1
 ```
 
-Или используйте любой статический сервер.
+Для работы с шаблонами в [`src/`](src/) есть отдельные задачи в [`gulpfile.js`](gulpfile.js).
 
-## 📁 Структура проекта
+| Команда | Результат |
+| --- | --- |
+| `npx gulp build` | Раскрывает `@@include` в HTML и копирует стили, скрипты и изображения в `dist/`. |
+| `npx gulp watch` | Следит за шаблонами, стилями, скриптами и изображениями. |
 
+В `src/` есть только часть страниц. Для проверки всего сайта, включая BINDER, лекции и резюме, используйте корневую папку.
+
+</details>
+
+## Где что менять
+
+| Задача | Файлы |
+| --- | --- |
+| Обновить главную, отзывы или текст зимнего обновления | [`index.html`](index.html) |
+| Изменить навигацию и подвал | [`header.html`](header.html) · [`footer.html`](footer.html) |
+| Добавить проект в портфолио | [`projects/projects.json`](projects/projects.json) · [`images/`](images/) |
+| Добавить запись лекции | [`automatics/lectures.json`](automatics/lectures.json) · [`automatics.html`](automatics.html) |
+| Изменить страницу BINDER | [`binder.html`](binder.html) |
+| Дополнить историю закрытого проекта | [`graveyard.html`](graveyard.html) · [`css/graveyard.css`](css/graveyard.css) |
+| Настроить снег, оформление и загрузку | [`css/winter.css`](css/winter.css) · [`js/winter.js`](js/winter.js) · [`js/preloader.js`](js/preloader.js) |
+| Обновить резюме и способы связи | [`resume.pdf`](resume.pdf) · [`resume.html`](resume.html) · [`contacts.html`](contacts.html) |
+| Настроить индексацию | [`robots.txt`](robots.txt) · [`sitemap.xml`](sitemap.xml) · `<head>` каждой страницы |
+
+<details>
+<summary><strong>Как добавить лекцию без правки HTML</strong></summary>
+
+В [`automatics/lectures.json`](automatics/lectures.json) добавьте объект в массив `lectures` и обновите поле `updated`. Пример из архива приведён ниже.
+
+```json
+{
+  "subject": "BackEnd-разработка",
+  "title": "Лекция от 05.09.2026",
+  "date": "2026-09-05",
+  "youtube": "https://youtu.be/kj3OGntE4cY"
+}
 ```
-├── src/                    # Исходные файлы для разработки
-│   ├── index.html         # Главная страница с @@include
-│   ├── header.html        # Шапка сайта
-│   └── footer.html        # Подвал сайта
-├── dist/                  # Собранные файлы (после gulp build)
-├── css/                   # Стили
-├── js/                    # Скрипты
-├── images/                # Изображения
-├── gulpfile.js            # Конфигурация Gulp
-├── package.json           # Зависимости
-└── README.md             # Этот файл
-```
 
-## 🎯 Скрипты
+Поле `subject` определяет карточку предмета. Для существующего предмета сохраните его написание. Дату записи указывайте в формате `ГГГГ-ММ-ДД`, а дату обновления архива — `ДД.ММ.ГГГГ`.
 
-- `npm run build` - сборка проекта
-- `npm run dev` - запуск в режиме разработки
-- `npm run serve` - запуск локального сервера
+</details>
 
-## 📝 Как внести вклад
-
-1. 🍴 Fork репозиторий
-2. 🌿 Создайте feature-ветку: `git checkout -b feature/amazing-feature`
-3. 💾 Commit изменения: `git commit -m 'Add amazing feature'`
-4. 📤 Push в ветку: `git push origin feature/amazing-feature`
-5. 🔄 Создайте Pull Request
-
-## 📞 Контакты
-
-- **Telegram:** [@mikondra](https://t.me/mikondra)
-- **GitHub:** [kondrashov-m](https://github.com/kondrashov-m)
-- **VK:** [kondrashov.mikhail](https://vk.com/kondrashov.mikhail)
-
-## �📄 Лицензия
-
-Этот проект распространяется под лицензией MIT. Подробности в файле [LICENSE](LICENSE).
+**Стек** · HTML5, CSS, JavaScript, Bootstrap 5, Swiper, AOS, Canvas и SVG. Данные хранятся в JSON.
 
 ---
 
-⭐ Если проект вам понравился, поставьте звезду! Ваша поддержка мотивирует на новые фичи.
-
-*Создано с ❤️ Михаилом Кондрашовым*
-
- # 
-<div align="center"><img width="148" height="34" alt="logo" src="https://github.com/user-attachments/assets/1ecfceb6-0999-4955-b38c-b66cd067c2c3" /></div>
-
-
+[Telegram](https://t.me/mikondra) · [ВКонтакте](https://vk.com/kondrashov.mikhail) · [GitHub](https://github.com/kondrashov-m) · [Лицензия MIT](https://opensource.org/license/mit/)
