@@ -11,7 +11,7 @@ gulp.task('html', function() {
 });
 
 gulp.task('copy-assets', function() {
-  return gulp.src(['css/**', 'js/**', 'images/**', 'styles.css', '*.ico', '*.xml', '*.txt'], { base: '.' })
+  return gulp.src(['css/**', 'js/**', 'images/**', 'now/**', 'history/**', 'styles.css', '*.ico', '*.xml', '*.txt'], { base: '.' })
     .pipe(gulp.dest('dist'));
 });
 
@@ -19,7 +19,7 @@ gulp.task('build', gulp.series('html', 'copy-assets'));
 
 gulp.task('watch', function() {
   gulp.watch('src/*.html', gulp.series('html'));
-  gulp.watch(['css/**', 'js/**', 'images/**'], gulp.series('copy-assets'));
+  gulp.watch(['css/**', 'js/**', 'images/**', 'now/**', 'history/**'], gulp.series('copy-assets'));
 });
 
 gulp.task('default', gulp.series('build', 'watch'));

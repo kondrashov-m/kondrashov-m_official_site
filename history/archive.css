@@ -1,0 +1,17 @@
+html,body {overflow-x:hidden!important;overflow-y:auto!important;scroll-behavior:smooth}
+body {margin:0;background-color:#101010;color:white}
+.preloader,.loader,[hidden] {display:none!important}
+[data-aos]{opacity:1!important;transform:none!important}
+img{max-width:100%}
+.swiper-wrapper {overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.swiper-wrapper::-webkit-scrollbar {display:none}
+.swiper-slide {scroll-snap-align:start;flex:0 0 100%}
+[data-locked],.main-slider-button-next,.main-slider-button-prev {cursor:pointer}
+#standalone-warning[open] {display:grid;place-content:center;justify-items:center;gap:24px;margin:0;inset:0;max-width:none;max-height:none;width:100%;height:100%;background:#041529f5;color:white;text-align:center;font:700 28px Arial;border:none}
+#standalone-warning button {font:600 16px Arial;background:#9de6ff;color:#061a2c;padding:15px 22px;border:0;border-radius:99px}
+@media(prefers-reduced-motion:no-preference){
+#hero {animation:appear .55s ease-out}
+@keyframes appear {from{opacity:0;transform:translateY(12px)}}
+body.winter:after {content:"";position:fixed;inset:0;pointer-events:none;z-index:1050;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/173px 173px,radial-gradient(circle,#fff6 1px,transparent 1.5px) 0 0/113px 113px;animation:snowfall 12s linear infinite}
+@keyframes snowfall {to{background-position:173px 519px,113px 226px}}
+}
