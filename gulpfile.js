@@ -1,25 +1,38 @@
-const gulp = require('gulp');
-const fileinclude = require('gulp-file-include');
+const { Transform } = require('node:stream');
+const { transform } = require('esbuild');
+const { src, dest, watch, series } = require('gulp');
 
-gulp.task('html', function() {
-  return gulp.src('src/*.html')
-    .pipe(fileinclude({
-      prefix: '@@',
-      basepath: '@file'
-    }))
-    .pipe(gulp.dest('dist'));
-});
+// Главный источник — корень GitHub Pages. Не копируем старые сборки и личные конфигурации.
+const pages = [
+  '*.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'styles.css', 'favicon.ico', 'resume.pdf',
+  'css/**', 'js/**', 'images/**', 'history/**', 'now/**', 'plugins/**',
+  'binder/**', 'automatics/lectures.json', 'projects/projects.json',
+  'creatingMI/**', 'creatingSSH/**', 'berloga/berloga.wav'
+];
 
-gulp.task('copy-assets', function() {
-  return gulp.src(['css/**', 'js/**', 'images/**', 'now/**', 'history/**', 'styles.css', '*.ico', '*.xml', '*.txt'], { base: '.' })
-    .pipe(gulp.dest('dist'));
-});
+function minify(file, _, done) {
+  const loader = file.extname.slice(1);
+  if (!['css', 'js'].includes(loader) || /^history[\\/]/.test(file.relative)) return done(null, file);
+  transform(file.contents.toString(), {
+    loader, minify: true, charset: 'utf8', legalComments: 'inline',
+    sourcefile: file.relative, target: 'es2020'
+  }).then(({code, warnings}) => {
+    for (const warning of warnings) console.warn(file.relative, warning.text);
+    file.contents = Buffer.from(code);
+    done(null, file);
+  }, done);
+}
 
-gulp.task('build', gulp.series('html', 'copy-assets'));
+function build() {
+  return src(pages, { base: '.', encoding: false })
+    .pipe(new Transform({ objectMode: true, transform: minify }))
+    .pipe(dest('_site'));
+}
 
-gulp.task('watch', function() {
-  gulp.watch('src/*.html', gulp.series('html'));
-  gulp.watch(['css/**', 'js/**', 'images/**', 'now/**', 'history/**'], gulp.series('copy-assets'));
-});
+function watchSite() {
+  return watch(pages, build);
+}
 
-gulp.task('default', gulp.series('build', 'watch'));
+exports.build = build;
+exports.watch = series(build, watchSite);
+exports.default = exports.watch;

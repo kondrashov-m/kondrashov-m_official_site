@@ -1,0 +1,186 @@
+/* Стили для страницы 404 */
+    .error-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+
+    .error-code {
+        font-size: 8rem;
+        font-weight: bold;
+        color: #00a3ff;
+        text-shadow: 0 0 20px rgba(0, 163, 255, 0.5);
+        line-height: 1;
+        margin-bottom: 1rem;
+    }
+
+    .error-message {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        color: #fff;
+    }
+
+    .error-description {
+        max-width: 600px;
+        margin: 0 auto 3rem;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .back-button {
+        position: relative;
+        padding-right: 2.5rem !important;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .back-button:hover {
+        transform: translateX(-5px);
+    }
+
+    .back-button .arrow-left {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    .back-button:hover .arrow-left {
+        transform: translateX(-3px);
+    }
+
+    @media (max-width: 768px) {
+        .error-code {
+            font-size: 6rem;
+        }
+
+        .error-message {
+            font-size: 1.25rem;
+        }
+    }
+
+    /* Стили для стрелки вверх */
+    .scroll-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: rgba(0, 163, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 163, 255, 0.3);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .scroll-to-top:hover {
+        background: rgba(0, 163, 255, 1);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px rgba(0, 163, 255, 0.4);
+    }
+
+    .scroll-to-top.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .scroll-to-top:active {
+        transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+        .scroll-to-top {
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            font-size: 18px;
+        }
+    }
+
+    .version-info {
+        cursor: help;
+        border-bottom: 1px dashed #ffffff;
+        color: #ffffff;
+    }
+
+    .version-info:hover {
+        color: #007bff;
+    }
+
+    .text-primary {
+        color: #00a3ff !important;
+    }
+
+    .button {
+        background: linear-gradient(135deg, rgba(0, 163, 255, 0.2), rgba(255, 255, 255, 0.05));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .button:hover {
+        background: linear-gradient(135deg, rgba(0, 163, 255, 0.3), rgba(255, 255, 255, 0.1));
+        border-color: rgba(0, 163, 255, 0.5);
+        color: white;
+    }
+
+    .padding-side {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .padding-medium {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    @media (max-width: 768px) {
+        .padding-side {
+            padding-left: 3%;
+            padding-right: 3%;
+        }
+
+        .padding-medium {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+    }
+
+    /* Стили для футера - прозрачный фон */
+    #footer {
+        background: transparent !important;
+    }
+
+    #footer p,
+    #footer span,
+    #footer .version-info {
+        color: #ffffff;
+    }
+
+    #footer .accent-color {
+        fill: #00a3ff;
+    }
+
+    #footer a[href*="github"] .accent-color {
+        fill: #ffffff;
+    }
+
+    #footer a[href*="vk"] .accent-color {
+        fill: #0077ff;
+    }

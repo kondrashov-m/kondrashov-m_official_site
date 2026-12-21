@@ -100,27 +100,12 @@ a:hover {
   text-decoration: none;
 }
 
-.letter-space {
-  letter-spacing: 0px;
-}
-
-
 /* Section Padding
   --------------------------------------------------------------*/
-
-.padding-small {
-  padding-top: 2em;
-  padding-bottom: 2em;
-}
 
 .padding-medium {
   padding-top: 8rem;
   padding-bottom: 8rem;
-}
-
-.padding-large {
-  padding-top: 15rem;
-  padding-bottom: 15rem;
 }
 
 .padding-side {
@@ -135,25 +120,6 @@ a:hover {
   }
 }
 
-/* Section Margin
-  --------------------------------------------------------------*/
-
-.margin-small {
-  margin-top: 2em;
-  margin-bottom: 2em;
-}
-
-.margin-medium {
-  margin-top: 8rem;
-  margin-bottom: 8rem;
-}
-
-.margin-large {
-  margin-top: 15rem;
-  margin-bottom: 15rem;
-}
-
-
 /* bootstrap button override
   --------------------------------------------------------------*/
 .btn {
@@ -164,12 +130,6 @@ a:hover {
   border-radius: 0;
   text-transform: uppercase;
   transition: all 0.5s ease-in-out;
-}
-
-.btn-gradient {
-  --bs-btn-color: #fff;
-  background-image: linear-gradient(to right, #0078FF, #00A3FF);
-  border: 0;
 }
 
 /* button effect */
@@ -224,20 +184,6 @@ a:hover {
 .dropdown-item:active {
   --bs-dropdown-link-active-color: var(--white-color);
   --bs-dropdown-link-active-bg: var(--light-text-color);
-}
-
-/* bootstrap Pagination override
-  --------------------------------------------------------------*/
-.pagination {
-  --bs-pagination-color: var(--body-text-color);
-  --bs-pagination-hover-color: #fff;
-  --bs-pagination-hover-bg: var(--accent-color);
-  --bs-pagination-hover-border-color: var(--accent-color);
-  --bs-pagination-focus-color: #fff;
-  --bs-pagination-focus-bg: var(--accent-color);
-  --bs-pagination-focus-box-shadow: none;
-  --bs-pagination-active-bg: var(--accent-color);
-  --bs-pagination-active-border-color: var(--accent-color);
 }
 
 /* bootstrap accordion override
@@ -387,42 +333,6 @@ a.nav-link:hover {
     font-size: 25px;
     border-bottom: #2D2D2D;
   }
-}
-
-/*---- hero section style start ----*/
-@media only screen and (min-width: 999px) {
-  .banner-size {
-    font-size: 120px;
-  }
-}
-
-/*---- portfolio section style start ----*/
-button.filter-button {
-  border: none;
-  background-color: #423B4A;
-  color: var(--white-color);
-  border-radius: 30px;
-}
-
-button.filter-button.active {
-  background-image: linear-gradient(to right, #0078FF, #00A3FF);
-}
-
-button.filter-button:hover {
-  background-image: linear-gradient(to right, #0078FF, #00A3FF);
-}
-
-/* Image zoom effect on hover */
-.image-zoom {
-  overflow: hidden;
-}
-
-.image-zoom img {
-  transition: transform 0.3s ease-out;
-}
-
-.image-zoom:hover img {
-  transform: scale(1.1);
 }
 
 .version-info {

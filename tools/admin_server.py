@@ -167,7 +167,11 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(403, {"error": "Запрос не с localhost"})
         try:
             length = int(self.headers.get("Content-Length") or 0)
-            data = json.loads(self.rfile.read(length) or b"{}")
+            if not 0 < length <= 16384:
+                return self._json(400, {"error": "Некорректный размер запроса"})
+            data = json.loads(self.rfile.read(length))
+            if not isinstance(data, dict) or not isinstance(data.get("message"), str):
+                return self._json(400, {"error": "Ожидается текст сообщения"})
             with _git_lock:
                 result = commit_and_push(data.get("message"))
             return self._json(200, result)

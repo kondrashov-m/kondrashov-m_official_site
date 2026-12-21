@@ -1,0 +1,22 @@
+/* Принудительные цвета для футера */
+#footer p,
+#footer .mb-0,
+#footer .version-info {
+    color: #ffffff !important;
+}
+
+#footer .version-info {
+    border-bottom: 1px dashed #ffffff;
+}
+
+#footer .accent-color {
+    fill: #00a3ff;
+}
+
+#footer a[href*="github"] .accent-color {
+    fill: #ffffff;
+}
+
+#footer a[href*="vk"] .accent-color {
+    fill: #0077ff;
+}

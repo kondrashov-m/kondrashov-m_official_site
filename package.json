@@ -1,9 +1,18 @@
 {
+  "scripts": {
+    "test": "node tools/check-site.js && node tools/check-links.cjs",
+    "build": "npm test && gulp build && node tools/check-links.cjs _site",
+    "assets": "node tools/assets.cjs"
+  },
   "dependencies": {
     "http-server": "^14.1.1"
   },
   "devDependencies": {
+    "@fontsource-variable/oswald": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "esbuild": "^0.28.2",
     "gulp": "^4.0.2",
-    "gulp-file-include": "^2.3.0"
+    "parse5": "^7.3.0",
+    "sharp": "^0.35.6"
   }
 }

@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
 
-
-
 <head>
 
     <link rel="icon" href="favicon.ico">
@@ -87,657 +85,14 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
 
-    <!--vendor css ================================================== -->
-    <link rel="stylesheet" type="text/css" href="css/vendor.css">
 
     <!-- Style Sheet -->
     <link rel="stylesheet" href="styles.css">
 
-    <!-- Google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet">
+    <!-- Local WOFF2 -->
+    <link rel="stylesheet" href="css/fonts.css">
 
-    <style>
-    /* ============================================================
-       kondrashov-m — главная страница, свежий дизайн
-       ============================================================ */
-
-    #page-index {
-        font-family: 'Poppins', sans-serif;
-        font-style: normal;
-        overflow-wrap: anywhere;
-    }
-
-    #page-index .row > * { min-width: 0; }
-
-    /* Такой же .padding-side, как на остальных страницах сайта (там он
-       переопределён локально с 10rem из styles.css на проценты) — иначе
-       хедер на главной ощутимо смещается относительно других страниц. */
-    #page-index .padding-side {
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-
-    @media (max-width: 768px) {
-        #page-index .padding-side {
-            padding-left: 3%;
-            padding-right: 3%;
-        }
-    }
-
-    /* Хедер и футер — общие для всех страниц (header.html/footer.html),
-       поэтому их шрифт/начертание не переопределяем — иначе на главной
-       они визуально расходятся с остальным сайтом. */
-    #page-index #header-placeholder,
-    #page-index #header-placeholder *,
-    #page-index #footer-placeholder,
-    #page-index #footer-placeholder * {
-        font-family: var(--body-font);
-        font-style: italic;
-    }
-
-    #page-index h1, #page-index h2, #page-index h3, #page-index h4, #page-index h5, #page-index h6,
-    #page-index .display-1, #page-index .display-2, #page-index .display-3,
-    #page-index .display-4, #page-index .display-5, #page-index .display-6 {
-        font-family: 'Bebas Neue', sans-serif;
-        letter-spacing: 0.015em;
-    }
-
-    #page-index .kx-grad-text {
-        background: linear-gradient(120deg, #00a3ff, #7b5cff 60%, #00e0c6);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
-
-    #page-index .text-primary {
-        color: #00a3ff !important;
-    }
-
-    /* Кнопки */
-    #page-index .button {
-        position: relative;
-        background: linear-gradient(135deg, #00a3ff, #7b5cff);
-        border: none;
-        color: #fff;
-        padding: 0.9rem 1.9rem;
-        font-weight: 600;
-        font-family: 'Poppins', sans-serif;
-        transition: all 0.35s ease;
-        border-radius: 50px;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        overflow: hidden;
-        cursor: pointer;
-        box-shadow: 0 10px 30px rgba(0, 163, 255, 0.25);
-        /* Без этого при клике/тапе браузер на мгновение перекрывает кнопку
-           своей стандартной тёмной подсветкой нажатия ("вспышка чёрным") */
-        -webkit-tap-highlight-color: transparent;
-    }
-
-    #page-index .button:hover,
-    #page-index .button:focus,
-    #page-index .button:active {
-        color: #fff;
-    }
-
-    #page-index .button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 34px rgba(123, 92, 255, 0.35);
-    }
-
-    #page-index .button:focus-visible {
-        outline: 2px solid rgba(0, 163, 255, 0.6);
-        outline-offset: 3px;
-    }
-
-    #page-index .button span { position: relative; pointer-events: none; }
-
-    #page-index .button::before {
-        --size: 0;
-        content: '';
-        position: absolute;
-        left: var(--x);
-        top: var(--y);
-        width: var(--size);
-        height: var(--size);
-        background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0.35), transparent);
-        transform: translate(-50%, -50%);
-        transition: width .35s ease, height .35s ease;
-        border-radius: 50%;
-        pointer-events: none;
-    }
-
-    #page-index .button:hover::before { --size: 420px; }
-
-    #page-index .button.kx-btn-ghost {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        box-shadow: none;
-    }
-
-    #page-index .button.kx-btn-ghost:hover {
-        border-color: rgba(0, 163, 255, 0.5);
-        box-shadow: 0 8px 24px rgba(0, 163, 255, 0.15);
-    }
-
-    #page-index .arrow-right { transition: transform 0.3s ease; }
-    #page-index .button:hover .arrow-right { transform: translateX(4px); }
-
-    /* Прелоадер */
-    #page-index .preloader {
-        position: fixed;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background: #06070a;
-        z-index: 9999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: opacity 0.5s ease;
-    }
-
-    #page-index .loader {
-        width: 50px; height: 50px;
-        border: 3px solid rgba(255, 255, 255, 0.1);
-        border-top-color: #00a3ff;
-        border-radius: 50%;
-        animation: kxspin 1s linear infinite;
-    }
-
-    @keyframes kxspin { to { transform: rotate(360deg); } }
-
-    /* Чипы / бейджи */
-    #page-index .kx-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 0.5rem 1.1rem;
-        border-radius: 50px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        font-size: 0.85rem;
-        color: rgba(255, 255, 255, 0.85);
-    }
-
-    #page-index .kx-chip .kx-dot {
-        width: 8px; height: 8px;
-        border-radius: 50%;
-        background: #29ffb0;
-        box-shadow: 0 0 10px #29ffb0;
-        animation: kxpulsedot 1.6s ease-in-out infinite;
-        flex-shrink: 0;
-    }
-
-    @keyframes kxpulsedot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-    /* Eyebrow-лейбл над заголовком секции */
-    #page-index .kx-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: #00a3ff;
-        font-size: 0.85rem;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        margin-bottom: 1rem;
-    }
-
-    #page-index .kx-eyebrow::before {
-        content: '';
-        width: 30px; height: 2px;
-        background: linear-gradient(90deg, #00a3ff, #7b5cff);
-        display: inline-block;
-    }
-
-    /* Hero */
-    #page-index .kx-hero {
-        position: relative;
-        padding-top: 7rem;
-        padding-bottom: 4rem;
-        overflow: hidden;
-    }
-
-    #page-index .kx-hero-glow {
-        position: absolute;
-        width: 640px; height: 640px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(0, 163, 255, 0.35), transparent 70%);
-        filter: blur(40px);
-        top: -220px; right: -180px;
-        z-index: -1;
-        pointer-events: none;
-    }
-
-    #page-index .kx-hero-title {
-        font-size: clamp(3rem, 6.5vw, 5.6rem);
-        line-height: 0.95;
-        margin-bottom: 1.25rem;
-    }
-
-    #page-index .kx-hero-lead {
-        font-size: 1.1rem;
-        color: rgba(255, 255, 255, 0.7);
-        max-width: 480px;
-        margin-bottom: 2rem;
-    }
-
-    #page-index .kx-hero-stats {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        margin-top: 2.5rem;
-    }
-
-    #page-index .kx-hero-media { position: relative; }
-
-    #page-index .kx-hero-media img {
-        width: 100%;
-        filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.5));
-        pointer-events: none;
-        user-select: none;
-        -webkit-user-drag: none;
-    }
-
-    /* Бегущая строка технологий */
-    @font-face {
-        font-family: 'KX Bebas Neue';
-        src: url('css/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-    }
-
-    #page-index .kx-marquee-wrap {
-        display: flex;
-        width: 100%;
-        min-width: 0;
-        overflow: hidden;
-        overflow: clip;
-        border-block: 1px solid rgba(255, 255, 255, 0.08);
-        background: rgba(255, 255, 255, 0.02);
-        padding: 1.4rem 0;
-        -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-        mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-    }
-
-    /* Each strip includes the space after its last item. Four strips cover
-       the viewport even when one is entirely offscreen on a wide display. */
-    #page-index .kx-marquee {
-        display: flex;
-        flex: none;
-        width: max-content;
-        min-width: 33.334%;
-        justify-content: space-around;
-        align-items: center;
-        font: normal 400 1.5rem/1.15 'KX Bebas Neue', 'Arial Narrow', sans-serif;
-        font-synthesis: none;
-        letter-spacing: 0.06em;
-        color: rgba(255, 255, 255, 0.35);
-        white-space: nowrap;
-        overflow-wrap: normal;
-        -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-        animation: kxmarqueescroll 25s linear infinite;
-    }
-
-    #page-index .kx-marquee span {
-        flex: none;
-        padding: 0 1.75rem;
-        font: inherit;
-    }
-
-    #page-index .kx-marquee span.kx-accent { color: #00a3ff; }
-
-    @keyframes kxmarqueescroll {
-        from { transform: translateX(0); }
-        to { transform: translateX(-100%); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        #page-index .kx-marquee-wrap { mask-image: none; -webkit-mask-image: none; }
-        #page-index .kx-marquee {
-            width: 100%;
-            flex-wrap: wrap;
-            justify-content: center;
-            row-gap: 0.65rem;
-            animation: none;
-        }
-        #page-index .kx-marquee span { padding: 0 0.8rem; }
-        #page-index .kx-marquee[aria-hidden] { display: none; }
-    }
-
-    /* Общая карточка */
-    #page-index .kx-card {
-        background: rgba(255, 255, 255, 0.045);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 28px;
-        transition: all 0.35s ease;
-    }
-
-    #page-index .kx-section { padding: 5.5rem 0; }
-
-    @media (max-width: 768px) {
-        #page-index .kx-section { padding: 3.5rem 0; }
-        #page-index .kx-hero { padding-top: 4rem; }
-    }
-
-    /* Статистика */
-    #page-index .kx-stat-card {
-        padding: 2rem 1.25rem;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.4rem;
-    }
-
-    #page-index .kx-stat-card:hover { transform: translateY(-6px); border-color: rgba(0, 163, 255, 0.4); }
-
-    #page-index .kx-stat-icon {
-        width: 46px; height: 46px;
-        display: flex; align-items: center; justify-content: center;
-        border-radius: 14px;
-        background: linear-gradient(135deg, rgba(0, 163, 255, 0.18), rgba(123, 92, 255, 0.12));
-        color: #00a3ff;
-        margin-bottom: 0.5rem;
-    }
-
-    #page-index .kx-stat-icon svg { width: 24px; height: 24px; }
-
-    #page-index .kx-stat-num { font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1; margin: 0; }
-
-    #page-index .kx-stat-label {
-        font-family: 'Poppins', sans-serif;
-        font-size: 0.85rem;
-        color: rgba(255, 255, 255, 0.6);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-    }
-
-    /* Опыт — таймлайн */
-    #page-index .kx-timeline { position: relative; padding-left: 2rem; }
-
-    #page-index .kx-timeline::before {
-        content: '';
-        position: absolute;
-        left: 6px; top: 6px; bottom: 6px;
-        width: 2px;
-        background: linear-gradient(180deg, #00a3ff, rgba(123, 92, 255, 0.1));
-    }
-
-    #page-index .experience-block {
-        position: relative;
-        cursor: pointer;
-        padding: 0 0 1.75rem 0.75rem;
-    }
-
-    #page-index .kx-timeline .experience-block::before {
-        content: '';
-        position: absolute;
-        left: -2.06rem; top: 0.4rem;
-        width: 12px; height: 12px;
-        border-radius: 50%;
-        background: #0c0d11;
-        border: 2px solid #00a3ff;
-        box-shadow: 0 0 0 4px rgba(0, 163, 255, 0.12);
-        transition: all 0.3s ease;
-    }
-
-    #page-index .kx-timeline .experience-block.active::before {
-        background: #00a3ff;
-        box-shadow: 0 0 0 6px rgba(0, 163, 255, 0.22);
-    }
-
-    #page-index .experience-block .experience-content {
-        position: relative;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.6s ease-out;
-        color: rgba(255, 255, 255, 0.65);
-    }
-
-    #page-index .experience-block.active .experience-content { max-height: 600px; }
-
-    /* Подсказка "нажми/наведи, чтобы раскрыть" — на всех устройствах */
-    #page-index .kx-expand-hint {
-        display: block;
-        position: absolute;
-        top: 2px;
-        right: 2px;
-        width: 16px;
-        height: 16px;
-        color: #00a3ff;
-        opacity: 0.55;
-        pointer-events: none;
-        animation: kxhintbounce 1.8s ease-in-out infinite;
-    }
-
-    #page-index .experience-block.active .kx-expand-hint {
-        opacity: 0.9;
-        transform: rotate(180deg);
-        animation: none;
-    }
-
-    /* У карточек навыков нет отдельной стрелки (мешала вёрстке в компактных
-       карточках) — вместо неё лёгкой пульсацией "приглашает нажать" сама иконка. */
-    #page-index .kx-skill-card .kx-skill-icon {
-        animation: kxiconpulse 1.6s ease-in-out infinite;
-    }
-
-    #page-index .kx-skill-card.active .kx-skill-icon {
-        animation: none;
-    }
-
-    @keyframes kxhintbounce {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(4px); }
-    }
-
-    @keyframes kxiconpulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.15); }
-    }
-
-    /* Навыки — карточки */
-    #page-index .kx-skill-card { padding: 1.5rem; cursor: pointer; margin-bottom: 1rem; }
-    #page-index .kx-skill-card:last-child { margin-bottom: 0; }
-    #page-index .kx-skill-card:hover { border-color: rgba(0, 163, 255, 0.35); background: rgba(0, 163, 255, 0.05); }
-
-    #page-index .kx-skill-head { display: flex; align-items: center; gap: 0.85rem; }
-
-    #page-index .kx-skill-icon {
-        width: 40px; height: 40px; flex-shrink: 0;
-        border-radius: 12px;
-        display: flex; align-items: center; justify-content: center;
-        background: linear-gradient(135deg, rgba(0, 163, 255, 0.18), rgba(123, 92, 255, 0.12));
-        color: #00a3ff;
-    }
-
-    #page-index .kx-skill-icon svg { width: 20px; height: 20px; }
-
-    /* Образование */
-    #page-index .kx-edu-card { padding: 1.75rem; margin-bottom: 1.25rem; }
-    #page-index .kx-edu-card:last-child { margin-bottom: 0; }
-
-    /* Проекты */
-    #page-index .kx-project-card { overflow: hidden; }
-
-    #page-index .kx-project-media {
-        position: relative;
-        overflow: hidden;
-        border-radius: 27px 27px 0 0;
-        aspect-ratio: 4 / 3;
-        background: #0c0d11;
-    }
-
-    #page-index .kx-project-media::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(12, 13, 17, 0) 45%, rgba(12, 13, 17, 0.55) 100%);
-        pointer-events: none;
-    }
-
-    #page-index .kx-project-media img {
-        transition: transform 0.5s ease;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
-    #page-index .kx-project-card:hover .kx-project-media img { transform: scale(1.06); }
-
-    #page-index .kx-project-arrow {
-        width: 46px; height: 46px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #00a3ff, #7b5cff);
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0;
-        transition: transform 0.3s ease;
-        cursor: pointer;
-    }
-
-    #page-index .kx-project-card:hover .kx-project-arrow { transform: rotate(45deg); }
-
-    #page-index .kx-project-arrow svg { width: 20px; height: 20px; color: #fff; }
-
-    /* Отзывы */
-    #page-index .kx-quote-card {
-        position: relative;
-        overflow: hidden;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        padding: 3rem 2.5rem 2.5rem;
-        text-align: left;
-    }
-
-    #page-index .kx-quote-card:hover { border-color: rgba(0, 163, 255, 0.35); }
-
-    #page-index .kx-testimonial-wrap { position: relative; }
-
-    #page-index .testimonial-swiper { overflow: hidden; }
-    #page-index .testimonial-swiper .swiper-slide { height: auto; }
-
-    /* Стрелки слайдера отзывов сбоку по центру карточки (десктоп) */
-    #page-index .kx-testimonial-side-arrow {
-        position: absolute;
-        top: 50%;
-        margin-top: -23px;
-        z-index: 2;
-    }
-
-    #page-index .kx-testimonial-side-prev { left: -76px; }
-    #page-index .kx-testimonial-side-next { right: -76px; }
-
-    @media (max-width: 1200px) {
-        #page-index .kx-testimonial-side-prev { left: -56px; }
-        #page-index .kx-testimonial-side-next { right: -56px; }
-    }
-
-    #page-index .kx-quote-bg {
-        position: absolute;
-        top: 0.625rem;
-        right: 1.5rem;
-        width: 2rem;
-        height: 2rem;
-        color: rgba(0, 163, 255, 0.14);
-        pointer-events: none;
-    }
-
-    #page-index .kx-quote-text {
-        position: relative;
-        font-size: 1.35rem;
-        line-height: 1.55;
-        max-width: 34rem;
-    }
-
-    #page-index .kx-quote-author {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding-top: 1.5rem;
-        margin-top: auto;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    #page-index .kx-quote-avatar {
-        width: 52px;
-        height: 52px;
-        flex-shrink: 0;
-        border-radius: 50%;
-        object-fit: cover;
-        box-sizing: border-box;
-        padding: 2px;
-        background: linear-gradient(135deg, #00a3ff, #7b5cff);
-    }
-
-    /* Пагинация слайдера отзывов — акцентные «таблетки» вместо тусклых точек */
-    #page-index #testimonial .swiper-pagination-bullet {
-        width: 8px;
-        height: 8px;
-        margin: 0 5px !important;
-        background: rgba(255, 255, 255, 0.22);
-        opacity: 1;
-        border-radius: 5px;
-        transition: all 0.3s ease;
-    }
-
-    #page-index #testimonial .swiper-pagination-bullet-active {
-        width: 26px;
-        background: linear-gradient(135deg, #00a3ff, #7b5cff);
-    }
-
-    /* CTA-баннер */
-    #page-index .kx-cta {
-        position: relative;
-        border-radius: 32px;
-        padding: 4rem 1.5rem;
-        text-align: center;
-        overflow: hidden;
-        background: linear-gradient(120deg, rgba(0, 163, 255, 0.16), rgba(123, 92, 255, 0.14));
-        border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    /* Стрелка вверх */
-    #page-index .scroll-to-top {
-        position: fixed;
-        bottom: 30px; right: 30px;
-        width: 52px; height: 52px;
-        background: linear-gradient(135deg, #00a3ff, #7b5cff);
-        border: none;
-        border-radius: 50%;
-        color: #fff;
-        font-size: 20px;
-        font-weight: bold;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease;
-        box-shadow: 0 10px 26px rgba(0, 163, 255, 0.35);
-        z-index: 1000;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #page-index .scroll-to-top:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(123, 92, 255, 0.4); }
-    #page-index .scroll-to-top.active { opacity: 1; visibility: visible; }
-    #page-index .scroll-to-top:active { transform: translateY(0); }
-
-    @media (max-width: 768px) {
-        #page-index .scroll-to-top { bottom: 20px; right: 20px; width: 45px; height: 45px; font-size: 18px; }
-    }
-    </style>
+    <link rel="stylesheet" href="css/pages/index.css">
 <link rel="stylesheet" href="css/winter.css">
 <script defer src="js/winter.js"></script>
 <link rel="stylesheet" href="now/now.css">
@@ -811,7 +166,7 @@
 
 <div id="header-placeholder"><nav id="header-nav" class="navbar navbar-expand-lg py-4" data-bs-theme="dark">
     <div class="container-fluid padding-side">
-        <a class="navbar-brand" href="index.html"><img src="images/logo.png" alt="kondrashov-m"></a>
+        <a class="navbar-brand" href="index.html"><img src="images/logo.webp" alt="kondrashov-m"></a>
 
         <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="offcanvas"
             data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Открыть меню">
@@ -880,11 +235,10 @@
 </div>
 <dialog class="winter-notes" id="winter-notes" aria-labelledby="notes-title">
   <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
-  <small>❄ &nbsp; ВЕРСИЯ 0.6.4</small>
+  <small>❄ &nbsp; ВЕРСИЯ 0.6.5</small>
   <h2 id="notes-title">Зимнее обновление</h2>
-  <p>Нашёл в истории Git самую первую версию сайта. Помнишь медведя на главной? Теперь можно сравнить, как менялся сайт от версии 0.1 до зимнего обновления.</p>
-  <p>В разделе «Что нового?» я рассказываю, над чем работаю. Рядом — последние коммиты с GitHub и машина времени с 17 версиями главной страницы.</p>
-  <a href="#now" onclick="this.closest('dialog').close()" class="btn button kx-btn-ghost rounded-pill"><span>Посмотреть обновление</span></a>
+  <p>Убрал jQuery и лишние плагины, исправил двойной запуск анимаций. Шрифты теперь загружаются прямо с сайта. А когда ты переключаешься на другую вкладку, снег ставится на паузу.</p>
+  <a href="#now" class="btn button kx-btn-ghost rounded-pill"><span>Посмотреть обновление</span></a>
 </dialog>
 
 <!-- ===================== HERO ===================== -->
@@ -897,7 +251,7 @@
   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.5 6.5l19 11M3 10l4-1-1-4m15 9-4 1 1 4M2.5 17.5l19-11M3 14l4 1-1 4m15-9-4-1 1-4"/>
   </svg>
-  Зимнее обновление · 0.6.4 <span aria-hidden="true">↗</span>
+  Зимнее обновление · 0.6.5 <span aria-hidden="true">↗</span>
 </button>
 <h1 class="kx-hero-title">Привет, я <span class="kx-grad-text">Миша Кондрашов.</span></h1>
                 <p class="kx-hero-lead">Я веб-разработчик. Создаю сайты, пишу сервисы и автоматизирую задачи на Python и JavaScript. Здесь собраны мои проекты и опыт работы.</p>
@@ -910,7 +264,7 @@
                         <span>Кладбище проектов</span>
                     </a>
                 </div>
-               
+
             </div>
             <div class="col-12 col-lg-6" data-aos="fade-up" data-aos-duration="1500">
                 <div class="kx-hero-media">
@@ -1144,8 +498,8 @@
       <div class="now-feed">
         <div class="now-status">
           <span class="now-label">Сейчас в работе</span>
-          <h3>Обновляю свой сайт</h3>
-          <p>Восстанавливаю старые версии сайта из истории Git. Уже можно заглянуть в каждую из них.</p>
+          <h3>Ускоряю сайт · 0.6.5</h3>
+          <p>Убрал jQuery и лишние плагины, исправил двойной запуск анимаций. Теперь главная загружает на 187 КБ меньше кода. А в «Машину времени» добавил версию 0.6.4.</p>
         </div>
         <div class="now-git">
           <h3><a href="https://github.com/kondrashov-m/kondrashov-m_official_site">GitHub ↗</a></h3>
@@ -1164,7 +518,7 @@
             <button type="button" data-releases='{"0.3":["2026-04-06","Tanya"],"0.3.1":["2026-05-05","Tanya"],"0.3.2":["2026-08-24","Vera"],"0.3.3":["2026-08-26","Vera"],"0.3.4":["2026-08-30","Lera"]}' aria-expanded="false" aria-haspopup="dialog" aria-controls="history-dialog">0.3.x</button>
             <button type="button" data-releases='{"0.4":["2026-09-06","Avrora"],"0.4.1":["2026-09-06","Avrora"],"0.4.2":["2026-09-10","Avrora"]}' aria-expanded="false" aria-haspopup="dialog" aria-controls="history-dialog">0.4.x</button>
             <button type="button" data-releases='{"0.5.0":["2026-10-18","Minor"],"0.5.1":["2026-10-30","Minor"]}' aria-expanded="false" aria-haspopup="dialog" aria-controls="history-dialog">0.5.x</button>
-            <button type="button" data-releases='{"0.6.0":["2026-12-18","Winter"],"0.6.1":["2026-12-18","Winter"],"0.6.2":["2026-12-18","Winter"],"0.6.3":["2026-12-18","Winter"]}' aria-expanded="false" aria-haspopup="dialog" aria-controls="history-dialog">0.6.x</button>
+            <button type="button" data-releases='{"0.6.0":["2026-12-18","Winter"],"0.6.1":["2026-12-18","Winter"],"0.6.2":["2026-12-18","Winter"],"0.6.3":["2026-12-18","Winter"],"0.6.4":["2026-12-19","Winter"]}' aria-expanded="false" aria-haspopup="dialog" aria-controls="history-dialog">0.6.x</button>
           </div>
         </div>
         <section class="site-age" aria-labelledby="site-age-title">
@@ -1217,7 +571,7 @@
         </div>
 
         <div class="row g-4" id="portfolio-grid" data-aos="fade-up" data-aos-duration="1200">
-            <!-- рендерится из projects/projects.json в скрипте внизу секции —
+            <!-- рендерится из projects/projects.json в js/pages/projects.js —
                  правится вручную или через admin.html (вкладка «Проекты») -->
         </div>
 
@@ -1234,48 +588,28 @@
     </div>
 </section>
 
-<script>
-// ===== Проекты =====
-// Данные карточек живут в projects/projects.json — правь вручную
-// или через admin.html (вкладка «Проекты»).
-(function() {
-    function renderProjects(projects) {
-        var grid = document.getElementById('portfolio-grid');
-        if (!grid) return;
-
-        grid.innerHTML = projects.map(function(p) {
-            return '<div class="col-12 col-md-6">' +
-                        '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-white d-block h-100">' +
-                            '<div class="kx-card kx-project-card h-100 d-flex flex-column">' +
-                                '<div class="kx-project-media">' +
-                                    '<img src="' + p.image + '" alt="' + p.title + '" width="1600" height="1200" loading="lazy" decoding="async" style="pointer-events: none; user-select: none; -webkit-user-drag: none;">' +
-                                '</div>' +
-                                '<div class="p-4 flex-grow-1 d-flex flex-column">' +
-                                    '<div class="d-flex align-items-start justify-content-between gap-3 mb-2">' +
-                                        '<div>' +
-                                            '<p class="text-uppercase text-primary fw-semibold mb-1" style="font-size:.75rem;letter-spacing:.08em;">' + p.label + '</p>' +
-                                            '<h5 class="display-6 mb-0">' + p.title + '</h5>' +
-                                        '</div>' +
-                                        '<div class="kx-project-arrow"><svg><use xlink:href="#arrow-right"></use></svg></div>' +
-                                    '</div>' +
-                                    '<p class="opacity-75 mb-0 flex-grow-1">' + p.description + '</p>' +
-                                '</div>' +
-                            '</div>' +
-                        '</a>' +
-                   '</div>';
-        }).join('');
-
-        // Карточки добавлены после AOS.init() — без refresh они останутся невидимыми
-        if (window.AOS) AOS.refresh();
-
-    }
-
-    fetch('projects/projects.json', { cache: 'no-store' })
-        .then(function(r) { return r.json(); })
-        .then(function(data) { renderProjects(data.projects || []); })
-        .catch(function(err) { console.error('Не удалось загрузить projects/projects.json', err); });
-})();
-</script>
+<template id="project-card">
+    <div class="col-12 col-md-6">
+        <a target="_blank" rel="noopener noreferrer" class="text-decoration-none text-white d-block h-100">
+            <div class="kx-card kx-project-card h-100 d-flex flex-column">
+                <div class="kx-project-media">
+                    <img width="1600" height="1200" loading="lazy" decoding="async" alt="">
+                </div>
+                <div class="p-4 flex-grow-1 d-flex flex-column">
+                    <div class="d-flex align-items-start justify-content-between gap-3 mb-2">
+                        <div>
+                            <p class="project-label text-uppercase text-primary fw-semibold mb-1"></p>
+                            <h5 class="display-6 mb-0"></h5>
+                        </div>
+                        <div class="kx-project-arrow"><svg><use xlink:href="#arrow-right"></use></svg></div>
+                    </div>
+                    <p class="project-description opacity-75 mb-0 flex-grow-1"></p>
+                </div>
+            </div>
+        </a>
+    </div>
+</template>
+<script src="js/pages/projects.js"></script>
 
 <!-- ===================== ОТЗЫВЫ ===================== -->
 <section id="testimonial" class="kx-section">
@@ -1295,7 +629,7 @@
                                 <svg class="kx-quote-bg" aria-hidden="true"><use xlink:href="#quote-left"></use></svg>
                                 <p class="kx-quote-text fst-italic fw-light">Самый молодой спец. У тебя большое будущее. И хватит катать вату по столу</p>
                                 <div class="kx-quote-author">
-                                    <img src="images/ilsur-altynbaev.png" alt="Алтынбаев Ильсур" class="kx-quote-avatar">
+                                    <img src="images/ilsur-altynbaev.webp" alt="Алтынбаев Ильсур" class="kx-quote-avatar" loading="lazy" decoding="async" width="52" height="52">
                                     <div>
                                         <p class="m-0 fw-bold">Алтынбаев Ильсур</p>
                                         <p class="m-0 fw-light opacity-75">Экс-старший специалист RolfTech</p>
@@ -1308,7 +642,7 @@
                                 <svg class="kx-quote-bg" aria-hidden="true"><use xlink:href="#quote-left"></use></svg>
                                 <p class="kx-quote-text fst-italic fw-light">Он пишет сайты в тетрадке.<br>Сам видел. Клянусь</p>
                                 <div class="kx-quote-author">
-                                    <img src="images/commentor3.jpg" alt="Руслан Халимов" class="kx-quote-avatar">
+                                    <img src="images/commentor3.webp" alt="Руслан Халимов" class="kx-quote-avatar" loading="lazy" decoding="async" width="52" height="52">
                                     <div>
                                         <p class="m-0 fw-bold">Руслан Халимов</p>
                                         <p class="m-0 fw-light opacity-75">Сотрудник МФЦ Московского Политеха</p>
@@ -1321,7 +655,7 @@
                                 <svg class="kx-quote-bg" aria-hidden="true"><use xlink:href="#quote-left"></use></svg>
                                 <p class="kx-quote-text fst-italic fw-light">Лучший DevOps на свете!</p>
                                 <div class="kx-quote-author">
-                                    <img src="images/commentor2.jpg" alt="Аноним" class="kx-quote-avatar">
+                                    <img src="images/commentor2.webp" alt="Аноним" class="kx-quote-avatar" loading="lazy" decoding="async" width="52" height="52">
                                     <div>
                                         <p class="m-0 fw-bold">Аноним</p>
                                         <p class="m-0 fw-light opacity-75">Информация засекречена</p>
@@ -1334,7 +668,7 @@
                                 <svg class="kx-quote-bg" aria-hidden="true"><use xlink:href="#quote-left"></use></svg>
                                 <p class="kx-quote-text fst-italic fw-light">Миша мне компьютер починил. Синего экрана больше нет! Компьютера тоже! Обращайтесь к нему, не пожалеете!</p>
                                 <div class="kx-quote-author">
-                                    <img src="images/commentor1.jpg" alt="Иван Ермошкин" class="kx-quote-avatar">
+                                    <img src="images/commentor1.webp" alt="Иван Ермошкин" class="kx-quote-avatar" loading="lazy" decoding="async" width="52" height="52">
                                     <div>
                                         <p class="m-0 fw-bold">Иван Ермошкин</p>
                                         <p class="m-0 fw-light opacity-75">Тимлид проекта "Новелла"</p>
@@ -1376,7 +710,7 @@
 
 <div class="container padding-medium pt-0">
     <div class="text-center">
-        <img src="/images/logo.png" width="148" height="34" alt="logo">
+        <img src="/images/logo.webp" width="148" height="34" alt="logo">
     </div>
     <ul class="d-flex gap-5 list-unstyled justify-content-center my-3 mt-5">
         <li>
@@ -1404,14 +738,13 @@
 
     <div class="text-center mt-5">
         <p class="mb-0">© 2026. Автор: Михаил Кондрашов |
-            <span class="version-info" title="codename: Winter">Версия 0.6.4</span>
+            <span class="version-info" title="codename: Winter">Версия 0.6.5</span>
         </p>
     </div>
 </div>
 </div>
 
 <!-- script ================================================== -->
-    <script src="js/jquery-1.11.0.min.js"></script>
 
     <!-- AOS script -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -1427,121 +760,14 @@
     <!--iconify script ================================================== -->
     <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
 
+    <script src="js/site.js"></script>
 
-    <script src="js/plugins.js"></script>
-    <script src="js/script.js?v=20260905"></script>
+    <script src="js/pages/experience.js"></script>
 
-    <script>
-    // Инициализация AOS
-    AOS.init({
-        duration: 1500,
-        once: true,
-        offset: 100
-    });
-
-    // Раскрытие блоков опыта/навыков по наведению (десктоп) и по тапу на карточку (мобильные)
-    document.addEventListener('DOMContentLoaded', function() {
-        const experienceBlocks = document.querySelectorAll('.experience-block');
-        // Наведение мышью и тап на телефоне — разная логика, иначе на тач-устройствах
-        // синтетический mouseenter от тапа конфликтует с click и ломает закрытие.
-        const canHover = window.matchMedia('(hover: hover)').matches;
-
-        experienceBlocks.forEach(block => {
-            const content = block.querySelector('.experience-content');
-
-            const expand = () => {
-                block.classList.add('active');
-                content.style.maxHeight = content.scrollHeight + 'px';
-            };
-            const collapse = () => {
-                block.classList.remove('active');
-                content.style.maxHeight = '0';
-            };
-
-            if (canHover) {
-                block.addEventListener('mouseenter', expand);
-                block.addEventListener('mouseleave', collapse);
-            } else {
-                block.addEventListener('click', () => {
-                    if (block.classList.contains('active')) {
-                        collapse();
-                    } else {
-                        expand();
-                    }
-                });
-            }
-        });
-    });
-    </script>
-
-<script>
-// Загрузка header и footer
-document.addEventListener('DOMContentLoaded', function() {
-    // Загрузка header
-    fetch('header.html', { cache: 'no-store' })
-        .then(response => response.text())
-        .then(data => {
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(data, 'text/html');
-            const content = doc.querySelector('body').innerHTML;
-            document.getElementById('header-placeholder').innerHTML = content;
-            // После загрузки header, установить активную ссылку
-            setActiveNavLink();
-        })
-        .catch(error => console.error('Error loading header:', error));
-
-    // Загрузка footer
-    fetch('footer.html', { cache: 'no-store' })
-        .then(response => response.text())
-        .then(data => {
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(data, 'text/html');
-            const content = doc.querySelector('body').innerHTML;
-            document.getElementById('footer-placeholder').innerHTML = content;
-        })
-        .catch(error => console.error('Error loading footer:', error));
-});
-
-// Функция для установки активной ссылки в навигации
-function setActiveNavLink() {
-    const currentPath = window.location.pathname.split('/').pop(); // Получить имя файла
-    const navLinks = document.querySelectorAll('#header-nav .nav-link');
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        const href = link.getAttribute('href') || '';
-        const hrefFile = href.split('/').pop();
-        if (hrefFile === currentPath || (currentPath === '' && hrefFile === 'index.html')) {
-            link.classList.add('active');
-        }
-    });
-}
-</script>
     <!-- Стрелка вверх -->
 <button id="scrollToTop" class="scroll-to-top" aria-label="Вернуться наверх">
     ↑
 </button>
-
-<script>
-// Стрелка вверх
-
-const scrollToTopBtn = document.getElementById('scrollToTop');
-
-window.addEventListener('scroll', function() {
-    if (window.pageYOffset > 300) {
-        scrollToTopBtn.classList.add('active');
-    } else {
-        scrollToTopBtn.classList.remove('active');
-    }
-});
-
-scrollToTopBtn.addEventListener('click', function() {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-});
-</script>
 
 </body>
 

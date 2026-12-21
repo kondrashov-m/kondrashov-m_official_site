@@ -7,11 +7,19 @@
   document.body.append(canvas);
   const ctx = canvas.getContext('2d');
   const cemetery = document.getElementById('cemetery');
-  let width, height, flakes, frame, last = 0;
+  let width, height, flakes, frame, timer, last = 0;
+  function stop() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+  }
+  function schedule() {
+    // Не вызываем requestAnimationFrame на каждом такте монитора с высокой частотой.
+    if (document.hidden || reduced.matches) return;
+    timer = setTimeout(() => { frame = requestAnimationFrame(draw); }, 24);
+  }
   function draw(t) {
     const dt = Math.min(.08, (t - last) / 1000);
-    if (!reduced.matches) frame = requestAnimationFrame(draw);
-    if (dt < .03 && last && !reduced.matches) return;
+    if (document.hidden) return;
     last = t;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = '#e2f7ff';
@@ -23,12 +31,14 @@
       ctx.arc(f.x, f.y, f.r, 0, 2*Math.PI);
       ctx.fill();
     }
+    schedule();
   }
   function resize() {
-    cancelAnimationFrame(frame);
+    stop();
+    if (!ctx || document.hidden) return;
     width = Math.max(1, canvas.clientWidth);
     height = Math.max(1, canvas.clientHeight);
-    const scale = Math.min(devicePixelRatio, 2);
+    const scale = Math.min(devicePixelRatio, 1.5);
     canvas.width = width * scale;
     canvas.height = height * scale;
     ctx.scale(scale, scale);
@@ -40,12 +50,25 @@
     last = 0;
     draw(performance.now());
   }
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => {
+    stop();
+    frame = requestAnimationFrame(resize);
+  });
+  document.addEventListener('visibilitychange', () => {
+    stop();
+    if (document.hidden || !ctx) return;
+    if (!flakes || width !== canvas.clientWidth || height !== canvas.clientHeight) resize();
+    else if (!reduced.matches) {
+      last = performance.now();
+      schedule();
+    }
+  });
   reduced.addEventListener('change', resize);
   resize();
 
   // Both the snowflake and its label are part of the same keyboard-accessible button.
   document.addEventListener('click', event => {
+    if (event.target.closest('#winter-notes a')) document.getElementById('winter-notes').close();
     const opener = event.target.closest('[data-winter-notes]');
     if (opener) document.getElementById('winter-notes')?.showModal();
   });

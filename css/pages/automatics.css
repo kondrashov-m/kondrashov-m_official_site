@@ -1,0 +1,706 @@
+/* Automatics_v18 — та же стилистика, что на главной (index.html) */
+
+    #page-automatics {
+        font-family: 'Poppins', sans-serif;
+        font-style: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #page-automatics #header-placeholder,
+    #page-automatics #header-placeholder *,
+    #page-automatics #footer-placeholder,
+    #page-automatics #footer-placeholder * {
+        font-family: var(--body-font);
+        font-style: italic;
+    }
+
+    /* Bebas Neue не поддерживает кириллицу — без явного фолбэка браузер брал
+       для русских букв системный шрифт (обычно обычной ширины и насыщенности),
+       из-за чего в смешанных заголовках вроде "BACKEND-разработка" латиница
+       и кириллица выглядели как два разных шрифта. Oswald — тоже узкий и
+       плотный, с поддержкой кириллицы, поэтому обе части заголовка теперь
+       выглядят одним стилем. */
+    #page-automatics h1, #page-automatics h2, #page-automatics h3, #page-automatics h4, #page-automatics h5, #page-automatics h6,
+    #page-automatics .display-1, #page-automatics .display-2, #page-automatics .display-3,
+    #page-automatics .display-4, #page-automatics .display-5, #page-automatics .display-6 {
+        font-family: 'Bebas Neue', 'Oswald', sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.015em;
+    }
+
+    #page-automatics .kx-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #00a3ff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+    }
+
+    #page-automatics .kx-eyebrow::before {
+        content: '';
+        width: 30px; height: 2px;
+        background: linear-gradient(90deg, #00a3ff, #7b5cff);
+        display: inline-block;
+    }
+
+    #page-automatics .kx-grad-text {
+        background: linear-gradient(120deg, #00a3ff, #7b5cff 60%, #00e0c6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    #page-automatics .kx-section { padding: 5.5rem 0; position: relative; overflow: hidden; }
+
+    @media (max-width: 768px) {
+        #page-automatics .kx-section { padding: 3.5rem 0; }
+    }
+
+    /* Hero — как на Берлоге: текст и карточки предметов в одной сетке */
+    #page-automatics .kx-hero {
+        position: relative;
+        padding-top: 7rem;
+        padding-bottom: 4rem;
+        overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+        #page-automatics .kx-hero { padding-top: 4rem; }
+    }
+
+    #page-automatics .kx-hero-title {
+        font-size: clamp(3rem, 6.5vw, 5.6rem);
+        line-height: 0.95;
+        margin-bottom: 1.25rem;
+    }
+
+    #page-automatics .kx-hero-lead {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 480px;
+        margin-bottom: 2rem;
+    }
+
+    /* Hero-сетка: текст — обычная ячейка сетки, а не отдельная колонка,
+       поэтому карточки без промежутков продолжают заполнять всю ширину,
+       как только текстовый блок заканчивается. */
+    #page-automatics .kx-hero-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        align-items: stretch;
+    }
+
+    #page-automatics .kx-hero-intro {
+        grid-column: span 2;
+        align-self: start;
+    }
+
+    @media (max-width: 991px) {
+        #page-automatics .kx-hero-grid { grid-template-columns: repeat(2, 1fr); }
+        #page-automatics .kx-hero-intro { grid-column: span 2; }
+    }
+
+    @media (max-width: 576px) {
+        #page-automatics .kx-hero-grid { grid-template-columns: 1fr; }
+        #page-automatics .kx-hero-intro { grid-column: span 1; }
+    }
+
+    /* Декоративное свечение на фоне — как на главной */
+    #page-automatics .kx-glow {
+        position: absolute;
+        width: 640px; height: 640px;
+        border-radius: 50%;
+        filter: blur(60px);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    #page-automatics .kx-glow-1 {
+        background: radial-gradient(circle, rgba(0, 163, 255, 0.3), transparent 70%);
+        top: -220px; right: -180px;
+    }
+
+    /* Единый стиль кнопок — как на главной.
+       Все правила спрятаны за #page-automatics: у общего styles.css есть своё
+       старое правило .button:hover { background: #0078FF; } — оно весит
+       больше (2 класса), чем локальный .button без ID (1 класс), поэтому
+       без ID-префикса синий фон из styles.css побеждал именно при наведении. */
+    #page-automatics .button {
+        position: relative;
+        background: linear-gradient(135deg, #00a3ff, #7b5cff);
+        border: none;
+        color: #fff;
+        padding: 0.9rem 1.9rem;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        transition: all 0.35s ease;
+        border-radius: 50px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(0, 163, 255, 0.25);
+        /* Без этого при клике/тапе браузер на мгновение перекрывает кнопку
+           своей стандартной тёмной подсветкой нажатия ("вспышка чёрным") */
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #page-automatics .button:hover,
+    #page-automatics .button:focus,
+    #page-automatics .button:active {
+        color: #fff;
+    }
+
+    #page-automatics .button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 34px rgba(123, 92, 255, 0.35);
+    }
+
+    #page-automatics .button:focus-visible {
+        outline: 2px solid rgba(0, 163, 255, 0.6);
+        outline-offset: 3px;
+    }
+
+    #page-automatics .button span { position: relative; pointer-events: none; }
+
+    #page-automatics .button::before {
+        --size: 0;
+        content: '';
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: var(--size);
+        height: var(--size);
+        background: radial-gradient(circle closest-side, rgba(255,255,255,0.3), transparent);
+        transform: translate(-50%, -50%);
+        transition: width .3s ease, height .3s ease;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    #page-automatics .button:hover::before {
+        --size: 400px;
+    }
+
+    /* Без свечения — для кнопок, которые стоят группой (карточки предметов):
+       у сплошной .button свечение рассчитано на одиночную кнопку, в ряду
+       свечения соседних кнопок сливаются в одно пятно. */
+    #page-automatics .button.kx-btn-ghost {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: none;
+    }
+
+    #page-automatics .button.kx-btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(0, 163, 255, 0.5);
+        box-shadow: 0 8px 24px rgba(0, 163, 255, 0.15);
+    }
+
+    #page-automatics .button svg {
+        width: 20px;
+        height: 20px;
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+
+    #page-automatics .button:hover svg:not(.no-animate) {
+        transform: translateX(3px);
+    }
+
+    .lead {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+    }
+
+    .text-primary {
+        color: #00a3ff !important;
+    }
+
+    .text-white-50 {
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    /* Карточка предмета — как .protocol-card на Берлоге */
+    .subject-card {
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 28px;
+        padding: 2rem;
+        transition: all 0.35s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .subject-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 30px rgba(0, 163, 255, 0.2);
+        border-color: rgba(0, 163, 255, 0.35);
+    }
+
+    .subject-card .open-subject-btn {
+        margin-top: auto;
+    }
+
+    .subject-count-badge {
+        /* Прямой ребёнок flex-колонки .subject-card по умолчанию растягивается
+           на всю ширину (align-items: stretch) — align-self возвращает бейджу
+           обычный размер по содержимому. */
+        align-self: flex-start;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.3rem 0.6rem;
+        border-radius: 50px;
+        border: 1px solid rgba(0, 163, 255, 0.35);
+        color: #00a3ff;
+        background: rgba(0, 163, 255, 0.1);
+        white-space: nowrap;
+        margin-bottom: 1rem;
+    }
+
+    .subject-name {
+        position: relative;
+        margin-bottom: 1rem;
+    }
+
+    .subjects-empty {
+        grid-column: 1 / -1;
+        color: rgba(255, 255, 255, 0.4);
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+
+    /* Карточка "Последние лекции" — самые свежие записи по дате, все предметы вместе. */
+    .latest-lectures-card {
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(0, 163, 255, 0.25);
+        border-radius: 28px;
+        padding: 1.75rem;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-width: 0;
+    }
+    .latest-lectures-card:empty {
+        display: none;
+    }
+    .latest-lectures-eyebrow {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #00a3ff;
+    }
+    .latest-lectures-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        min-width: 0;
+    }
+    .latest-lecture-item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.15rem;
+        width: 100%;
+        min-width: 0;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 0.7rem 0.9rem;
+        color: #fff;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        font-family: inherit;
+    }
+    .latest-lecture-item:hover {
+        border-color: rgba(0, 163, 255, 0.4);
+        background: rgba(0, 163, 255, 0.08);
+        transform: translateX(2px);
+    }
+    .latest-lecture-subject,
+    .latest-lecture-title {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+    .latest-lecture-subject {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #00a3ff;
+    }
+    .latest-lecture-title {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    @media (max-width: 991px) {
+        .latest-lectures-card { grid-column: span 2; }
+    }
+    @media (max-width: 576px) {
+        .latest-lectures-card { grid-column: span 1; }
+    }
+
+    .subjects-empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 3.5rem 1.5rem;
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px dashed rgba(255, 255, 255, 0.15);
+        border-radius: 28px;
+    }
+
+    .subjects-empty-icon {
+        font-size: 3rem;
+        line-height: 1;
+        margin-bottom: 1.25rem;
+    }
+
+    .subjects-empty-state h5 {
+        margin-bottom: 0.6rem;
+    }
+
+    .subjects-empty-state p {
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .updated-badge {
+        display: inline-flex;
+        align-items: center;
+        /* Подогнано под .button (padding 0.9rem 1.9rem, font-weight 600) —
+           чтобы бейдж и кнопка рядом смотрелись одной высоты и "веса" */
+        padding: 0.85rem 1.6rem;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.95rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* Версия в шапке */
+    .version-info {
+        cursor: help;
+        border-bottom: 1px dashed #ffffff;
+        color: #ffffff;
+        transition: color 0.3s ease;
+    }
+
+    .version-info:hover {
+        color: #00a3ff;
+    }
+
+    /* Стрелка вверх */
+    .scroll-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, #00a3ff, #7b5cff);
+        border: none;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 26px rgba(0, 163, 255, 0.35);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .scroll-to-top:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(123, 92, 255, 0.4);
+    }
+
+    .scroll-to-top.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        #page-automatics .button {
+            width: 100%;
+        }
+
+        .updated-badge {
+            width: 100%;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .scroll-to-top {
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            font-size: 18px;
+        }
+    }
+
+    /* Архив лекций — выбор записи и просмотр */
+    html:has(#lectureModal.active) {
+        background-color: #030e1d;
+        overflow: hidden;
+        scrollbar-gutter: stable;
+    }
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: none;
+        place-items: center;
+        background: #010713bb;
+        backdrop-filter: blur(7px);
+    }
+    .modal-overlay.active { display: grid; }
+    .modal-panel {
+        --pad: clamp(16px, 4vw, 32px);
+        position: relative;
+        width: min(92vw, 790px);
+        min-width: 0;
+        padding: var(--pad);
+        background: linear-gradient(#03162e42, #03162e 190px),
+                    url(../../images/winter-forest.webp) center top / 100% auto no-repeat, #03162e;
+        border: 1px solid #98d7ff77;
+        border-radius: 26px;
+        color: #eaf6ff;
+        box-shadow: 0 16px 94px #00569c42;
+        font: 16px/1.45 Arial, sans-serif;
+        color-scheme: dark;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .modal-overlay.active .modal-panel { animation: notes-in .3s ease-out; }
+    }
+    #lectureModalBody {
+        max-height: calc(94vh - 2 * var(--pad));
+        max-height: calc(94dvh - 2 * var(--pad));
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #537e9c transparent;
+    }
+    @media (min-height: 460px) {
+        #lectureModalBody:has(.lecture-list) { display: flex; flex-direction: column; }
+        .lecture-list {
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+        }
+    }
+    .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 1;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--frost);
+        background: #031321e6;
+        color: white;
+        font: 25px/1 Arial, sans-serif;
+        transition: background .2s;
+    }
+    .modal-close:hover { background: #1d4d69; }
+    #lectureModal :is(button,a):focus-visible { outline: 2px solid var(--ice); outline-offset: -2px; }
+    #lectureModalBody > h5 {
+        padding-right: 48px;
+        margin: 0 0 8px;
+        font: bold clamp(22px, 3.7vw, 32px)/1.16 Arial, sans-serif;
+        letter-spacing: -.035em;
+        overflow-wrap: anywhere;
+    }
+    #lectureModalBody > p { color: #bed8ed; }
+    .lecture-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 20px;
+        padding-right: 10px;
+    }
+    .lecture-list-item {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 2vw, 18px);
+        padding: 10px;
+        text-align: left;
+        background: linear-gradient(115deg, #173b59de, #0a223de6);
+        border: 1px solid var(--frost);
+        border-radius: 16px;
+        color: #effaff;
+        font: inherit;
+        transition: border-color .25s, box-shadow .25s;
+    }
+    .lecture-list-item:is(:hover,:focus-visible) {
+        border-color: #94e9ff99;
+        box-shadow: inset 0 0 32px #2796d42e;
+    }
+    .lecture-list-thumb {
+        position: relative;
+        flex: none;
+        width: clamp(72px, 18vw, 116px);
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #05172a;
+    }
+    .lecture-list-thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .lecture-list-thumb svg {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 30px;
+        height: 30px;
+        color: white;
+        filter: drop-shadow(0 2px 6px #0009);
+    }
+    .lecture-list-title {
+        font-size: clamp(14px, 2vw, 17px);
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+    .lecture-list-arrow {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        color: var(--ice);
+        margin-left: auto;
+        margin-right: 6px;
+        transition: transform .25s;
+    }
+    .lecture-list-item:hover .lecture-list-arrow { transform: translateX(4px); }
+    .modal-back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--ice);
+        background: none;
+        border: none;
+        padding: 6px 0;
+        max-width: calc(100% - 48px);
+        font: 600 14px/1.4 Arial, sans-serif;
+        margin-bottom: 18px;
+    }
+    .modal-back-btn:hover { color: white; }
+    .video-frame-wrap {
+        aspect-ratio: 16 / 9;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #010a14;
+    }
+    .video-frame-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .video-info-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+    #lectureModalBody .video-info-title { margin: 0; font: bold 18px/1.35 Arial, sans-serif; }
+    #lectureModalBody .button { font: 600 14px/1.4 Arial, sans-serif; padding: 13px 22px; }
+    @media (max-width: 520px) {
+        .modal-close { top: 10px; right: 10px; }
+        .lecture-list { padding-right: 0; }
+        .lecture-list-arrow { margin-right: 0; width: 16px; }
+        #lectureModalBody .button { width: 100%; }
+    }
+
+    .padding-side {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    @media (max-width: 768px) {
+        .padding-side {
+            padding-left: 3%;
+            padding-right: 3%;
+        }
+    }
+
+    /* Навигация */
+    .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.8) !important;
+        transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+        color: #00a3ff !important;
+    }
+
+    .dropdown-menu {
+        background-color: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown-item {
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    .dropdown-item:hover {
+        background-color: rgba(0, 163, 255, 0.2);
+        color: #00a3ff;
+    }
+
+    .badge.bg-dark {
+        background-color: rgba(0, 163, 255, 0.3) !important;
+        color: white !important;
+    }
+
+    /* Прелоадер */
+    .preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.5s ease;
+    }
+
+    .loader {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(255,255,255,0.1);
+        border-top-color: #00a3ff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }

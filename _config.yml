@@ -1,0 +1,14 @@
+# Локальные инструменты и старые конфигурации не входят в сайт GitHub Pages.
+exclude:
+  - node_modules
+  - tools
+  - start_admin.bat
+  - berloga/password.txt
+  - berloga/protocols.json
+  - berloga/berloga.txt
+  - MIvpn2.ehi
+  - android-httpinjector.ehi
+  - SEKRET
+  - package.json
+  - package-lock.json
+  - gulpfile.js
