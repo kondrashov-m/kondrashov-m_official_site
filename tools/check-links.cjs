@@ -6,7 +6,7 @@ const root = path.resolve(process.argv[2] || '.');
 const origin = 'https://kondrashov-m.ru';
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const list = dir => fs.readdirSync(path.join(root, dir)).map(name => dir ? dir + '/' + name : name);
-const pages = ['', 'history', 'creatingMI', 'creatingSSH'].flatMap(list).filter(f => f.endsWith('.html'));
+const pages = ['', 'history', 'creatingMI', 'creatingSSH', 'docs', 'dist', 'src'].flatMap(list).filter(f => f.endsWith('.html'));
 const refs = [], ids = new Map(), errors = new Set();
 
 function walk(node, file) {
@@ -58,13 +58,13 @@ for (const [file, ref] of refs) {
     const id = decodeURIComponent(url.hash.slice(1));
     checked++;
     if (!exists(target) || (id && ids.has(target) && !ids.get(target).has(id))) {
-      errors.add(file + ' → ' + ref);
+      errors.add(file + ' в†’ ' + ref);
     }
   } catch {
-    errors.add(file + ' → неверный путь');
+    errors.add(file + ' в†’ РЅРµРІРµСЂРЅС‹Р№ РїСѓС‚СЊ');
   }
 }
-console.log('Проверено локальных ссылок:', checked);
+console.log('РџСЂРѕРІРµСЂРµРЅРѕ Р»РѕРєР°Р»СЊРЅС‹С… СЃСЃС‹Р»РѕРє:', checked);
 if (errors.size) {
   for (const error of errors) console.error(error);
   process.exitCode = 1;

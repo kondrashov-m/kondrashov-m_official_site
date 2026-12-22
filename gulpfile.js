@@ -2,10 +2,10 @@ const { Transform } = require('node:stream');
 const { transform } = require('esbuild');
 const { src, dest, watch, series } = require('gulp');
 
-// Главный источник — корень GitHub Pages. Не копируем старые сборки и личные конфигурации.
+// Р“Р»Р°РІРЅС‹Р№ РёСЃС‚РѕС‡РЅРёРє вЂ” РєРѕСЂРµРЅСЊ GitHub Pages. РќРµ РєРѕРїРёСЂСѓРµРј СЃС‚Р°СЂС‹Рµ СЃР±РѕСЂРєРё Рё Р»РёС‡РЅС‹Рµ РєРѕРЅС„РёРіСѓСЂР°С†РёРё.
 const pages = [
   '*.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'styles.css', 'favicon.ico', 'resume.pdf',
-  'css/**', 'js/**', 'images/**', 'history/**', 'now/**', 'plugins/**',
+  'css/**', 'js/**', 'images/**', 'history/**', 'now/**', 'docs/*.html', 'dist/*.html', 'src/*.html',
   'binder/**', 'automatics/lectures.json', 'projects/projects.json',
   'creatingMI/**', 'creatingSSH/**', 'berloga/berloga.wav'
 ];

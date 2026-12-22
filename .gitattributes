@@ -1,0 +1,14 @@
+# Frozen snapshots, not the handwritten archive player.
+history/*.html linguist-generated=true
+history/*.css linguist-generated=true
+history/archive.css linguist-generated=false
+css/fonts.css linguist-generated=true
+css/fonts/** linguist-vendored=true
+now/activity.json linguist-generated=true
+package-lock.json linguist-generated=true
+.github/assets/** linguist-documentation=true
+# Compatibility redirects only.
+docs/*.html linguist-generated=true
+dist/*.html linguist-generated=true
+src/*.html linguist-generated=true
+_site/** linguist-generated=true

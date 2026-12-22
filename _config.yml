@@ -1,4 +1,4 @@
-# Локальные инструменты и старые конфигурации не входят в сайт GitHub Pages.
+# Р›РѕРєР°Р»СЊРЅС‹Рµ РёРЅСЃС‚СЂСѓРјРµРЅС‚С‹ Рё СЃС‚Р°СЂС‹Рµ РєРѕРЅС„РёРіСѓСЂР°С†РёРё РЅРµ РІС…РѕРґСЏС‚ РІ СЃР°Р№С‚ GitHub Pages.
 exclude:
   - node_modules
   - tools
@@ -12,3 +12,7 @@ exclude:
   - package.json
   - package-lock.json
   - gulpfile.js
+  - tests
+  - playwright.config.cjs
+  - playwright-report
+  - test-results
