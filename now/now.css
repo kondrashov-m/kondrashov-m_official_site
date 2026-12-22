@@ -12,7 +12,11 @@
 .now-git {border-top:1px solid #9de6ff33;padding-top:22px;margin-top:22px}
 #site-commits {list-style:none;margin:0 0 14px;padding:0}
 #site-commits li {display:flex;gap:12px;align-items:baseline;padding:6px 0;font-size:15px;line-height:1.45}
-#site-commits a {overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#site-commits a {min-width:0;overflow-wrap:anywhere}
+#site-commits .commit-repo {display:block;color:#b1cde3;font-size:13px}
+.now-git .all-commits {font-size:14px}
+#site-stats {display:block;margin-top:6px}
+#site-commits .commit-title {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #site-commits time,#site-stats {font-size:13px;color:#b1cde3}
 #site-commits time {font-variant-numeric:tabular-nums;white-space:nowrap}
 #history-select button,#history-dialog button {
@@ -55,10 +59,12 @@ html:has(#history-dialog[open]) {overflow:hidden}
 #travel-rewind.ready {opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#history-dialog,#history-dialog *,#history-select button,#travel-rewind:before,#travel-rewind:after{animation:none!important;transition:none!important}}
 
-.now-graph {margin-top:16px}
+.now-graph {margin-top:16px;container-type:inline-size}
+.now-graph>a {display:block;width:fit-content;font:600 15px/1.5 Arial,sans-serif}
+.now-graph small {display:block;margin-top:3px}
 .now-graph small {font-size:13px;color:#b1cde3}
-.now-days {display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,8px);grid-template-columns:repeat(12,1fr);gap:3px;margin-top:8px}
-.now-days span {background:#9de6ff17;border-radius:3px}
+.now-days {display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,clamp(5px,1.55cqw,10px));grid-template-columns:repeat(var(--weeks),minmax(0,1fr));gap:clamp(1px,.35cqw,3px);margin-top:8px}
+.now-days span {background:#9de6ff17;border-radius:2px}
 .now-days [data-level="1"] {background:#286184}
 .now-days [data-level="2"] {background:#348fb3}
 .now-days [data-level="3"] {background:#60c5e8}
