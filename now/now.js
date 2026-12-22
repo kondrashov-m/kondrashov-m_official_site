@@ -320,8 +320,8 @@
   }
 
   function showProfile(data) {
-    if (![data.public_repos, data.followers].every(n => Number.isSafeInteger(n) && n >= 0)) throw new Error('Invalid profile');
-    profileStats.textContent = 'Публичных репозиториев: ' + data.public_repos + ' · Подписчиков: ' + data.followers;
+    if (!Number.isSafeInteger(data.public_repos) || data.public_repos < 0) throw new Error('Invalid profile');
+    profileStats.textContent = 'Публичных репозиториев: ' + data.public_repos;
     profileStats.hidden = false;
   }
 
@@ -366,7 +366,7 @@
     if (Date.now() - lastCalendar >= hour) loadCalendar();
     loadGitHub(commitsKey, 'search/commits?' + query, interval, normalizeCommits, showCommits);
     loadGitHub(statsKey, 'users/' + profile, hour,
-      ({public_repos,followers}) => ({public_repos,followers}), showProfile);
+      ({public_repos}) => ({public_repos}), showProfile);
   }
   document.addEventListener('visibilitychange', refresh);
   window.addEventListener('online', refresh);
