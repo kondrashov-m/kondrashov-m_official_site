@@ -16,3 +16,5 @@
 Подписочные ссылки для v2rayTun хранятся не файлами, а прямо в массиве `PROTOCOLS` в конце `berloga.html` — замени там `REPLACE-WITH-YOUR-LINK` на реальные `vless://...`. Держи ссылку чисто на латинице/ASCII (как и положено URI) — кириллица в ней ломает генерацию QR-кода на странице.
 
 Хочешь добавить ещё протокол (другой формат, другое приложение) — допиши новый объект в тот же массив `PROTOCOLS`: `type: 'file'` для скачиваемого конфига или `type: 'link'` для копируемой ссылки с QR-кодом.
+
+<div align="center"><img width="148" height="34" alt="logo" src="https://github.com/user-attachments/assets/1ecfceb6-0999-4955-b38c-b66cd067c2c3" /></div>
