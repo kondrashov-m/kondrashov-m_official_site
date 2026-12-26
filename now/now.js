@@ -282,8 +282,6 @@
   }
 
   const commitsKey = 'km:author:v1:' + profile;
-  const statsKey = 'km:profile:v1:' + profile;
-  const profileStats = document.getElementById('profile-stats');
   const interval = 600000;
   const hour = 3600000;
   const active = new Set();
@@ -320,12 +318,6 @@
       : data.date);
   }
 
-  function showProfile(data) {
-    if (!Number.isSafeInteger(data.public_repos) || data.public_repos < 0) throw new Error('Invalid profile');
-    profileStats.textContent = 'Публичных репозиториев: ' + data.public_repos;
-    profileStats.hidden = false;
-  }
-
   async function loadGitHub(key, url, ttl, normalize, show) {
     if (active.has(key)) return;
     const cached = readCache(key);
@@ -359,15 +351,12 @@
 
   showCommits(snapshot, 'Снимок');
   try { showCommits(readCache(commitsKey), 'Из кеша'); } catch {}
-  try { showProfile(readCache(statsKey)); } catch {}
   const query = new URLSearchParams({q:'author:' + profile, sort:'author-date', order:'desc', per_page:'10'});
 
   function refresh() {
     if (document.hidden) return;
     if (Date.now() - lastCalendar >= hour) loadCalendar();
     loadGitHub(commitsKey, 'search/commits?' + query, interval, normalizeCommits, showCommits);
-    loadGitHub(statsKey, 'users/' + profile, hour,
-      ({public_repos}) => ({public_repos}), showProfile);
   }
   document.addEventListener('visibilitychange', refresh);
   window.addEventListener('online', refresh);

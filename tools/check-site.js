@@ -32,7 +32,7 @@ for (const dir of ['js/pages', 'js', 'now', 'history']) {
 const releases = [...read('index.html').matchAll(/data-releases='([^']+)'/g)]
   .flatMap(([, data]) => Object.keys(JSON.parse(data)).map(version => path.join('history', version + '.html')));
 assert.deepEqual(releases.sort(), html('history').sort());
-assert.equal(releases.length, 19);
+assert.ok(releases.length >= 20, 'Archive is missing releases');
 for (const project of JSON.parse(read('projects/projects.json')).projects) {
   checkAsset(project.image, 'index.html');
   checkAsset(project.url, 'index.html');

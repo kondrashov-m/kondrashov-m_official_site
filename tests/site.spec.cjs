@@ -64,7 +64,7 @@ test('навигация и исходные тексты', async ({page, isMobi
   await expect(page.locator('p.lead').first()).toContainText('Михаил Кондрашов —');
 });
 
-test('профиль, дедупликация, кеш и обновление коммитов', async ({page}) => {
+test('дедупликация, кеш и обновление коммитов', async ({page}) => {
   let requests = 0;
   await page.clock.install();
   await page.route('https://api.github.com/search/commits*', route => {
@@ -75,7 +75,8 @@ test('профиль, дедупликация, кеш и обновление �
       commit:{author:{date:'2026-12-22T00:00:00Z'}, message:'Update ' + requests}
     }))}});
   });
-  await page.route('https://api.github.com/users/*', r => r.fulfill({json:{public_repos:42, followers:12345}}));
+  const profileRequests = [];
+  page.on('request', r => { if (r.url().startsWith('https://api.github.com/users/')) profileRequests.push(r.url()); });
   await page.route('https://github-contributions-api.jogruber.de/**', r => r.fulfill({
     json: {contributions:Array.from({length:365}, (_,i) => ({
       date:new Date(Date.UTC(2030,0,i+1)).toISOString().slice(0,10), count:1, level:1
@@ -83,13 +84,13 @@ test('профиль, дедупликация, кеш и обновление �
   }));
   await page.goto('/');
   await expect(page.locator('.now-days span')).toHaveCount(365);
-  await expect(page.locator('#profile-stats')).toHaveText('Публичных репозиториев: 42');
   await expect(page.locator('.commit-repo')).toHaveText(['demo/project-1','demo/project-2','demo/project-3']);
   await page.reload();
   await expect(page.locator('#site-stats')).toContainText('Из кеша');
   expect(requests).toBe(1);
   await page.clock.fastForward(601000);
   await expect(page.locator('.commit-title').first()).toHaveText('Update 2');
+  expect(profileRequests).toEqual([]);
 });
 
 test('без GitHub доступны резервный календарь и архив', async ({page}) => {
@@ -97,17 +98,17 @@ test('без GitHub доступны резервный календарь и а
   await expect(page.locator('#site-stats')).toContainText('Снимок');
   await expect(page.locator('.now-days span')).toHaveCount(require('../_site/now/activity.json').counts.length);
   await page.locator('#history-select button').last().click();
-  await page.locator('[data-version="0.6.5"]').click();
+  await page.locator('[data-version="0.6.6"]').click();
   await page.locator('#travel-start').click();
   await expect(page.locator('#travel-frame iframe')).toHaveAttribute('sandbox','allow-scripts');
-  await expect(page.frameLocator('#travel-frame iframe').locator('#now')).toBeAttached();
+  await expect(page.frameLocator('#travel-frame iframe').locator('.now-status h3')).toHaveText('Проверяю сайт · 0.6.6');
   await page.locator('.travel-screen [data-return]').click();
   await expect(page.locator('#history-dialog')).toBeHidden();
 });
 
 test('все архивные выпуски открываются', async ({page}) => {
   const files = fs.readdirSync('_site/history').filter(f => f.endsWith('.html'));
-  expect(files.length).toBeGreaterThanOrEqual(19);
+  expect(files.length).toBeGreaterThanOrEqual(20);
   for (const file of files) {
     expect((await page.goto('/history/' + file)).ok()).toBe(true);
     await expect(page.locator('body')).not.toBeEmpty();
